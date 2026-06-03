@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroBloom – Every Child Deserves To Find Their Voice</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary-start: #AFCBFF;
+  --primary-end: #D8C2FF;
+  --secondary-start: #BEEFE6;
+  --secondary-end: #C8E3FF;
+  --accent-blue: #7DA8FF;
+  --accent-purple: #9F8CFF;
+  --accent-teal: #A7E8D6;
+  --accent-yellow: #FFD36E;
+  --bg: #F8FAFF;
+  --glass: rgba(255,255,255,0.78);
+  --glass-border: rgba(255,255,255,0.45);
+  --text-dark: #2D2D4E;
+  --text-mid: #5A5A7A;
+  --text-light: #9090B0;
+  --shadow: 0 8px 32px rgba(127,140,200,0.18);
+  --shadow-lg: 0 20px 60px rgba(127,140,200,0.25);
+  --radius: 20px;
+  --radius-lg: 28px;
+  --nav-h: 72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text-dark);min-height:100vh;overflow-x:hidden}
+button{font-family:'Nunito',sans-serif;cursor:pointer;border:none;outline:none}
+input,textarea{font-family:'Nunito',sans-serif;outline:none}
+
+/* ─── UTILITY ─────────────────────────────────────────────── */
+.hidden{display:none!important}
+.glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid var(--glass-border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.grad-text{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.btn-primary{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff;border-radius:50px;padding:12px 28px;font-weight:800;font-size:15px;transition:all .25s;box-shadow:0 6px 20px rgba(125,168,255,0.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(125,168,255,0.55)}
+.btn-secondary{background:var(--glass);border:2px solid var(--glass-border);color:var(--text-dark);border-radius:50px;padding:11px 26px;font-weight:700;font-size:15px;transition:all .25s}
+.btn-secondary:hover{background:#fff;transform:translateY(-2px)}
+
+/* ─── ANIMATED BACKGROUND ─────────────────────────────────── */
+#app-bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,#EEF3FF 0%,#F5EEFF 40%,#E8F9F5 80%,#EEF3FF 100%)}
+#app-bg::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(175,203,255,.35) 0%,transparent 70%);top:-150px;left:-150px;animation:blobFloat 10s ease-in-out infinite}
+#app-bg::after{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(216,194,255,.3) 0%,transparent 70%);bottom:-100px;right:-100px;animation:blobFloat 13s ease-in-out infinite reverse}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,20px) scale(1.05)}}
+
+/* ─── WELCOME SCREEN ──────────────────────────────────────── */
+#welcome-screen{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#EBF1FF 0%,#F3EEFF 50%,#E5F9F3 100%);transition:opacity .6s,transform .6s}
+#welcome-screen.fade-out{opacity:0;transform:scale(1.04);pointer-events:none}
+
+.welcome-logo{font-family:'Fredoka One',sans-serif;font-size:42px;color:var(--text-dark);text-align:center;margin-bottom:6px;animation:slideDown .7s ease both}
+.welcome-subtitle{color:var(--text-mid);font-size:18px;font-weight:600;text-align:center;margin-bottom:32px;animation:slideDown .7s .1s ease both}
+
+/* NeuroBot SVG character */
+.neurobot-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:8px;animation:slideDown .7s .15s ease both}
+.neurobot-svg{filter:drop-shadow(0 12px 30px rgba(125,168,255,.4));animation:botFloat 3s ease-in-out infinite}
+@keyframes botFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.speech-bubble{background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--glass-border);border-radius:20px;padding:14px 22px;font-size:16px;font-weight:700;color:var(--text-dark);text-align:center;max-width:320px;box-shadow:var(--shadow);position:relative;margin-top:12px;animation:slideDown .7s .25s ease both}
+.speech-bubble::before{content:'';position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:12px solid rgba(255,255,255,.78)}
+
+.mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:560px;margin-top:28px;animation:slideUp .7s .35s ease both}
+.mode-card{background:var(--glass);backdrop-filter:blur(18px);border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:28px 20px;text-align:center;cursor:pointer;transition:all .3s;box-shadow:var(--shadow)}
+.mode-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--shadow-lg);border-color:rgba(125,168,255,.5)}
+.mode-card.child:hover{background:linear-gradient(135deg,rgba(175,203,255,.5),rgba(216,194,255,.4))}
+.mode-card.parent:hover{background:linear-gradient(135deg,rgba(190,239,230,.5),rgba(200,227,255,.4))}
+.mode-icon{font-size:52px;margin-bottom:12px;display:block;animation:modeIconPulse 2.5s ease-in-out infinite}
+.mode-card:nth-child(2) .mode-icon{animation-delay:.4s}
+@keyframes modeIconPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.mode-title{font-family:'Fredoka One',sans-serif;font-size:22px;color:var(--text-dark);margin-bottom:6px}
+.mode-desc{font-size:13px;color:var(--text-mid);font-weight:600;line-height:1.5}
+.mode-btn{margin-top:16px;display:inline-block;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff;border-radius:50px;padding:10px 24px;font-size:14px;font-weight:800;box-shadow:0 4px 16px rgba(125,168,255,.4);transition:all .25s}
+.mode-card.parent .mode-btn{background:linear-gradient(135deg,var(--accent-teal),var(--accent-blue))}
+
+@keyframes slideDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── MAIN APP SHELL ──────────────────────────────────────── */
+#app{display:none;flex-direction:column;min-height:100vh;padding-bottom:calc(var(--nav-h) + 12px)}
+#app.visible{display:flex}
+
+/* ─── BOTTOM NAV ──────────────────────────────────────────── */
+#bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;height:var(--nav-h);display:flex;align-items:center;justify-content:space-around;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1.5px solid var(--glass-border);box-shadow:0 -4px 24px rgba(127,140,200,.15)}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:8px 10px;border-radius:16px;transition:all .25s;flex:1;min-width:0}
+.nav-item:hover,.nav-item.active{background:linear-gradient(135deg,rgba(175,203,255,.35),rgba(216,194,255,.25))}
+.nav-item.active .nav-icon{transform:scale(1.15)}
+.nav-icon{font-size:22px;transition:transform .25s}
+.nav-label{font-size:10px;font-weight:700;color:var(--text-mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center}
+.nav-item.active .nav-label{color:var(--accent-purple)}
+
+/* ─── SCREENS ─────────────────────────────────────────────── */
+.screen{display:none;padding:24px 20px 12px;max-width:960px;margin:0 auto;width:100%;animation:fadeIn .35s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── PAGE HEADER ─────────────────────────────────────────── */
+.page-header{margin-bottom:20px}
+.page-title{font-family:'Fredoka One',sans-serif;font-size:30px;color:var(--text-dark)}
+.page-subtitle{font-size:14px;color:var(--text-mid);font-weight:600;margin-top:2px}
+
+/* ─── HOME SCREEN ─────────────────────────────────────────── */
+.home-hero{background:linear-gradient(135deg,rgba(175,203,255,.5),rgba(216,194,255,.4));border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;display:flex;align-items:center;gap:20px;backdrop-filter:blur(14px)}
+.home-hero-text h2{font-family:'Fredoka One',sans-serif;font-size:24px;color:var(--text-dark);margin-bottom:6px}
+.home-hero-text p{font-size:14px;color:var(--text-mid);font-weight:600;line-height:1.5}
+.home-hero-bot{flex-shrink:0;animation:botFloat 3s ease-in-out infinite}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:20px}
+.stat-card{background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--glass-border);border-radius:var(--radius);padding:18px 16px;text-align:center;box-shadow:var(--shadow);transition:transform .25s}
+.stat-card:hover{transform:translateY(-3px)}
+.stat-card .stat-icon{font-size:28px;margin-bottom:6px}
+.stat-card .stat-val{font-family:'Fredoka One',sans-serif;font-size:28px;color:var(--text-dark)}
+.stat-card .stat-lbl{font-size:12px;font-weight:700;color:var(--text-mid);margin-top:2px}
+
+.xp-bar-wrap{background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--glass-border);border-radius:var(--radius);padding:18px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
+.xp-bar-label{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:700;color:var(--text-mid)}
+.xp-bar-track{height:14px;background:rgba(200,210,240,.4);border-radius:50px;overflow:hidden}
+.xp-bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple));transition:width .6s cubic-bezier(.4,0,.2,1);position:relative}
+.xp-bar-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:30px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5))}
+
+/* ─── EMOTION TRACKER ─────────────────────────────────────── */
+.emotion-grid{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.emo-btn{background:var(--glass);border:2px solid transparent;border-radius:16px;padding:10px 14px;font-size:22px;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.emo-btn span{font-size:11px;font-weight:700;color:var(--text-mid)}
+.emo-btn:hover,.emo-btn.selected{border-color:var(--accent-purple);background:linear-gradient(135deg,rgba(175,203,255,.4),rgba(216,194,255,.3));transform:scale(1.08)}
+.emo-note{width:100%;border:1.5px solid var(--glass-border);border-radius:14px;padding:12px 16px;font-size:14px;background:rgba(255,255,255,.6);color:var(--text-dark);resize:none;height:80px;margin-top:8px}
+.emo-note:focus{border-color:var(--accent-blue)}
+
+/* ─── EXERCISES ───────────────────────────────────────────── */
+.exercises-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.ex-card{background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--glass-border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:all .3s;box-shadow:var(--shadow);position:relative}
+.ex-card:hover:not(.locked){transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.ex-card.locked{opacity:.55;cursor:not-allowed}
+.ex-card .ex-icon{font-size:36px;margin-bottom:8px}
+.ex-card .ex-title{font-weight:800;font-size:15px;color:var(--text-dark)}
+.ex-card .ex-sub{font-size:12px;color:var(--text-mid);font-weight:600;margin-top:4px}
+.ex-card .ex-xp{position:absolute;top:10px;right:10px;background:var(--accent-yellow);border-radius:50px;padding:3px 9px;font-size:11px;font-weight:800;color:var(--text-dark)}
+.ex-card.locked .lock-badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:var(--radius);background:rgba(255,255,255,.3);font-size:28px}
+.progress-badge{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple));color:#fff;border-radius:50px;padding:3px 12px;font-size:11px;font-weight:800}
+
+/* ─── EXERCISE MODAL ──────────────────────────────────────── */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(45,45,78,.35);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .25s ease}
+.modal-box{background:var(--glass);backdrop-filter:blur(20px);border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:32px;max-width:480px;width:100%;box-shadow:var(--shadow-lg);max-height:85vh;overflow-y:auto}
+.modal-title{font-family:'Fredoka One',sans-serif;font-size:24px;color:var(--text-dark);margin-bottom:8px}
+.modal-close{float:right;background:none;font-size:22px;color:var(--text-mid);cursor:pointer;margin-top:-4px}
+.ex-input{width:100%;border:2px solid var(--glass-border);border-radius:14px;padding:14px 18px;font-size:16px;font-weight:700;background:rgba(255,255,255,.7);color:var(--text-dark);margin:16px 0 8px;transition:border-color .25s}
+.ex-input:focus{border-color:var(--accent-blue)}
+.ex-feedback{text-align:center;font-size:16px;font-weight:800;margin:10px 0;min-height:26px}
+.ex-feedback.correct{color:#2ECC71}
+.ex-feedback.wrong{color:#E74C3C}
+.mic-btn{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-size:30px;margin:12px auto;box-shadow:0 6px 20px rgba(125,168,255,.5);transition:all .25s;cursor:pointer}
+.mic-btn.recording{background:linear-gradient(135deg,#FF6B6B,#FF8E53);animation:micPulse .8s ease infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,107,.4)}50%{box-shadow:0 0 0 20px rgba(255,107,107,0)}}
+
+/* ─── GAMES ───────────────────────────────────────────────── */
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.game-card{background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--glass-border);border-radius:var(--radius);padding:24px 20px;text-align:center;cursor:pointer;transition:all .3s;box-shadow:var(--shadow)}
+.game-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.game-card .game-icon{font-size:44px;margin-bottom:10px}
+.game-card .game-title{font-family:'Fredoka One',sans-serif;font-size:18px;color:var(--text-dark);margin-bottom:4px}
+.game-card .game-desc{font-size:12px;color:var(--text-mid);font-weight:600}
+.game-card .game-xp{margin-top:12px;display:inline-block;background:var(--accent-yellow);border-radius:50px;padding:4px 14px;font-size:12px;font-weight:800;color:var(--text-dark)}
+
+/* ─── GAME CANVAS SCREENS ─────────────────────────────────── */
+.game-screen{position:fixed;inset:0;z-index:600;background:linear-gradient(135deg,#E8EFFF,#F2E8FF);display:flex;flex-direction:column;align-items:center;padding:20px;overflow-y:auto;animation:fadeIn .3s ease}
+.game-header{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin-bottom:16px}
+.game-back{background:var(--glass);border:1.5px solid var(--glass-border);border-radius:50px;padding:8px 18px;font-size:14px;font-weight:800;color:var(--text-dark);cursor:pointer;transition:all .25s}
+.game-back:hover{background:#fff}
+.game-title-bar{font-family:'Fredoka One',sans-serif;font-size:22px;color:var(--text-dark);flex:1}
+.game-score-bar{background:var(--accent-yellow);border-radius:50px;padding:6px 16px;font-size:13px;font-weight:800;color:var(--text-dark)}
+.game-area{width:100%;max-width:640px;background:var(--glass);backdrop-filter:blur(16px);border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-lg)}
+canvas{border-radius:14px;display:block;margin:0 auto}
+.game-question{font-family:'Fredoka One',sans-serif;font-size:28px;color:var(--text-dark);text-align:center;margin:16px 0 8px}
+.game-choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.choice-btn{background:rgba(255,255,255,.75);border:2px solid var(--glass-border);border-radius:50px;padding:10px 22px;font-size:15px;font-weight:800;color:var(--text-dark);cursor:pointer;transition:all .25s}
+.choice-btn:hover{background:linear-gradient(135deg,rgba(175,203,255,.5),rgba(216,194,255,.4));transform:scale(1.05)}
+.choice-btn.correct{background:linear-gradient(135deg,#A8EDCA,#C8F7E5);border-color:#2ECC71;color:#1a8a4a}
+.choice-btn.wrong{background:linear-gradient(135deg,#FFD0D0,#FFE8E8);border-color:#E74C3C;color:#c0392b}
+.game-result{text-align:center;padding:20px}
+.game-result h2{font-family:'Fredoka One',sans-serif;font-size:36px;margin-bottom:12px}
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:700}
+
+/* ─── NEUROBOT SCREEN ─────────────────────────────────────── */
+.bot-screen-wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.bot-main{flex:1;min-width:240px}
+.bot-dialogue-box{background:var(--glass);backdrop-filter:blur(14px);border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.bot-msg{font-size:16px;font-weight:600;color:var(--text-dark);line-height:1.7;min-height:60px}
+.bot-msgs{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;padding:4px 0}
+.bot-bubble{background:linear-gradient(135deg,rgba(175,203,255,.4),rgba(216,194,255,.3));border:1.5px solid rgba(175,203,255,.5);border-radius:16px 16px 16px 4px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--text-dark);max-width:85%;animation:slideUp .3s ease}
+.user-bubble{background:linear-gradient(135deg,rgba(167,232,214,.4),rgba(200,227,255,.3));border:1.5px solid rgba(167,232,214,.5);border-radius:16px 16px 4px 16px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--text-dark);max-width:85%;align-self:flex-end;animation:slideUp .3s ease}
+.bot-input-row{display:flex;gap:10px;margin-top:12px}
+.bot-input{flex:1;border:2px solid var(--glass-border);border-radius:50px;padding:11px 18px;font-size:14px;font-weight:600;background:rgba(255,255,255,.7);color:var(--text-dark)}
+.bot-input:focus{border-color:var(--accent-blue)}
+.bot-send{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff;border-radius:50px;padding:11px 20px;font-size:14px;font-weight:800;transition:all .25s}
+.bot-send:hover{transform:scale(1.05)}
+
+/* ─── ROOM SCREEN ─────────────────────────────────────────── */
+.room-outer{background:var(--glass);backdrop-filter:blur(14px);border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-lg)}
+#room-canvas-wrap{width:100%;max-width:640px;margin:0 auto}
+#room-canvas{border-radius:16px;border:2px solid var(--glass-border);display:block;width:100%;height:auto}
+.room-info{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.room-stat{background:var(--glass);border:1.5px solid var(--glass-border);border-radius:14px;padding:10px 16px;font-size:13px;font-weight:700;color:var(--text-mid)}
+.room-stat span{color:var(--text-dark);font-size:15px;font-weight:800}
+
+/* ─── SHOP SCREEN ─────────────────────────────────────────── */
+.shop-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.shop-tab{background:var(--glass);border:1.5px solid var(--glass-border);border-radius:50px;padding:8px 18px;font-size:13px;font-weight:800;color:var(--text-mid);cursor:pointer;transition:all .25s}
+.shop-tab.active{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff;border-color:transparent}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.shop-item{background:var(--glass);backdrop-filter:blur(12px);border:2px solid var(--glass-border);border-radius:var(--radius);padding:16px;text-align:center;transition:all .3s;cursor:pointer;box-shadow:var(--shadow)}
+.shop-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.shop-item .shop-icon{font-size:36px;margin-bottom:8px}
+.shop-item .shop-name{font-size:13px;font-weight:800;color:var(--text-dark);margin-bottom:4px}
+.shop-item .shop-price{background:var(--accent-yellow);border-radius:50px;padding:3px 12px;font-size:12px;font-weight:800;color:var(--text-dark);display:inline-block;margin-top:6px}
+.shop-item .shop-owned{background:linear-gradient(135deg,var(--accent-teal),#A0D8EF);border-radius:50px;padding:3px 12px;font-size:12px;font-weight:800;color:var(--text-dark);display:inline-block;margin-top:6px}
+
+/* ─── ANALYTICS SCREEN ───────────────────────────────────── */
+.analytics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:20px}
+.analytics-card{background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--glass-border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.analytics-card h3{font-size:13px;font-weight:800;color:var(--text-mid);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.big-stat{font-family:'Fredoka One',sans-serif;font-size:44px;color:var(--text-dark)}
+.big-stat-sub{font-size:13px;color:var(--text-mid);font-weight:700;margin-top:2px}
+.trend-up{color:#2ECC71;font-size:13px;font-weight:800;margin-top:4px}
+.trend-down{color:#E74C3C;font-size:13px;font-weight:800;margin-top:4px}
+canvas.chart-canvas{width:100%!important;height:160px!important}
+
+/* ─── PROFILE SCREEN ─────────────────────────────────────── */
+.profile-hero{background:linear-gradient(135deg,rgba(175,203,255,.5),rgba(216,194,255,.4));border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:28px;text-align:center;margin-bottom:20px}
+.avatar-ring{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto 14px;box-shadow:0 8px 24px rgba(125,168,255,.4)}
+.profile-name-input{background:transparent;border:none;border-bottom:2px dashed rgba(125,168,255,.5);font-family:'Fredoka One',sans-serif;font-size:24px;color:var(--text-dark);text-align:center;padding:4px 12px;width:220px}
+.profile-name-input:focus{border-bottom-color:var(--accent-purple)}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.achievement{background:var(--glass);backdrop-filter:blur(10px);border:1.5px solid var(--glass-border);border-radius:var(--radius);padding:14px;text-align:center;box-shadow:var(--shadow)}
+.achievement .ach-icon{font-size:30px;margin-bottom:6px}
+.achievement .ach-name{font-size:12px;font-weight:800;color:var(--text-dark);margin-bottom:2px}
+.achievement .ach-desc{font-size:11px;color:var(--text-mid);font-weight:600}
+.achievement.locked{opacity:.4}
+
+/* ─── PREMIUM SCREEN ─────────────────────────────────────── */
+.premium-hero{background:linear-gradient(135deg,#667eea,#764ba2);border-radius:var(--radius-lg);padding:32px;text-align:center;color:#fff;margin-bottom:24px;position:relative;overflow:hidden}
+.premium-hero::before{content:'✨';position:absolute;font-size:120px;opacity:.12;top:-20px;right:-20px}
+.premium-hero h2{font-family:'Fredoka One',sans-serif;font-size:32px;margin-bottom:8px}
+.premium-hero p{font-size:15px;opacity:.85;font-weight:600}
+.plan-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.plan-card{background:var(--glass);backdrop-filter:blur(14px);border:2px solid var(--glass-border);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow);transition:all .3s;position:relative}
+.plan-card.featured{border-color:var(--accent-purple);box-shadow:0 12px 40px rgba(159,140,255,.3)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff;border-radius:50px;padding:4px 18px;font-size:12px;font-weight:800;white-space:nowrap}
+.plan-name{font-family:'Fredoka One',sans-serif;font-size:22px;color:var(--text-dark);margin-bottom:6px}
+.plan-price{font-family:'Fredoka One',sans-serif;font-size:38px;color:var(--text-dark)}
+.plan-price span{font-size:16px;font-weight:700;color:var(--text-mid)}
+.plan-features{list-style:none;margin:16px 0 20px}
+.plan-features li{padding:7px 0;font-size:14px;font-weight:600;color:var(--text-mid);border-bottom:1px solid rgba(200,210,240,.3);display:flex;gap:8px;align-items:center}
+.plan-features li::before{content:'✓';color:var(--accent-purple);font-weight:900;font-size:16px}
+.plan-subscribe{width:100%;padding:14px;border-radius:50px;font-size:15px;font-weight:800;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff;transition:all .25s;box-shadow:0 6px 20px rgba(125,168,255,.4)}
+.plan-subscribe:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(125,168,255,.55)}
+.plan-subscribed{width:100%;padding:14px;border-radius:50px;font-size:15px;font-weight:800;background:linear-gradient(135deg,#A8EDCA,#C8F7E5);color:#1a8a4a;cursor:default}
+
+/* ─── PARENT MODE ─────────────────────────────────────────── */
+#parent-app{display:none;min-height:100vh;padding:24px 20px;max-width:1100px;margin:0 auto}
+#parent-app.visible{display:block}
+.parent-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:gap;gap:12px}
+.parent-header h1{font-family:'Fredoka One',sans-serif;font-size:28px;color:var(--text-dark)}
+.parent-exit{background:var(--glass);border:1.5px solid var(--glass-border);border-radius:50px;padding:9px 20px;font-size:14px;font-weight:800;color:var(--text-mid);cursor:pointer;transition:all .25s}
+.parent-exit:hover{background:#fff}
+.parent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:20px}
+.parent-card{background:var(--glass);backdrop-filter:blur(12px);border:1.5px solid var(--glass-border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.parent-card h3{font-size:12px;font-weight:800;color:var(--text-mid);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.obs-textarea{width:100%;border:1.5px solid var(--glass-border);border-radius:14px;padding:12px 16px;font-size:14px;background:rgba(255,255,255,.6);color:var(--text-dark);resize:none;height:110px;font-weight:600}
+.obs-textarea:focus{border-color:var(--accent-blue)}
+
+/* ─── TOAST ───────────────────────────────────────────────── */
+.toast{position:fixed;top:24px;right:24px;z-index:9000;background:var(--glass);backdrop-filter:blur(16px);border:1.5px solid var(--glass-border);border-radius:16px;padding:14px 20px;box-shadow:var(--shadow-lg);font-size:14px;font-weight:700;color:var(--text-dark);max-width:280px;animation:toastIn .35s ease;display:flex;align-items:center;gap:10px}
+.toast.hide{animation:toastOut .3s ease forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+
+/* ─── XP POPUP ────────────────────────────────────────────── */
+.xp-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:8000;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff;border-radius:20px;padding:16px 30px;font-family:'Fredoka One',sans-serif;font-size:28px;box-shadow:var(--shadow-lg);animation:xpPop .5s ease forwards;pointer-events:none}
+@keyframes xpPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{transform:translate(-50%,-50%) scale(.95)}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────── */
+@media(max-width:600px){
+  .mode-cards{grid-template-columns:1fr}
+  .welcome-logo{font-size:30px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .analytics-grid{grid-template-columns:1fr}
+  .plan-cards{grid-template-columns:1fr}
+  .home-hero{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Animated background -->
+<div id="app-bg"></div>
+
+<!-- ══════════════════════════════════════════════════════
+     WELCOME SCREEN
+══════════════════════════════════════════════════════ -->
+<div id="welcome-screen">
+  <div class="welcome-logo">🌸 NeuroBloom</div>
+  <div class="welcome-subtitle">Helping every child find their voice.</div>
+
+  <div class="neurobot-wrap">
+    <!-- NeuroBot SVG -->
+    <svg class="neurobot-svg" width="160" height="180" viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Body -->
+      <rect x="40" y="90" width="80" height="70" rx="20" fill="url(#bodyGrad)"/>
+      <!-- Tummy -->
+      <rect x="54" y="104" width="52" height="36" rx="12" fill="rgba(255,255,255,0.45)"/>
+      <!-- Tummy screen -->
+      <rect x="59" y="109" width="42" height="26" rx="8" fill="rgba(255,255,255,0.6)"/>
+      <circle cx="68" cy="122" r="4" fill="#A7E8D6"/>
+      <circle cx="80" cy="122" r="4" fill="#FFD36E"/>
+      <circle cx="92" cy="122" r="4" fill="#9F8CFF"/>
+      <!-- Head -->
+      <rect x="32" y="20" width="96" height="76" rx="28" fill="url(#headGrad)"/>
+      <!-- Eyes -->
+      <ellipse cx="60" cy="52" rx="13" ry="15" fill="white"/>
+      <ellipse cx="100" cy="52" rx="13" ry="15" fill="white"/>
+      <circle cx="62" cy="54" r="7" fill="#7DA8FF"/>
+      <circle cx="102" cy="54" r="7" fill="#7DA8FF"/>
+      <circle cx="64" cy="52" r="3" fill="#2D2D4E"/>
+      <circle cx="104" cy="52" r="3" fill="#2D2D4E"/>
+      <circle cx="65" cy="50" r="1.5" fill="white"/>
+      <circle cx="105" cy="50" r="1.5" fill="white"/>
+      <!-- Mouth / smile -->
+      <path d="M66 72 Q80 84 94 72" stroke="#2D2D4E" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Cheek blush -->
+      <ellipse cx="44" cy="64" rx="8" ry="5" fill="rgba(255,180,200,0.5)"/>
+      <ellipse cx="116" cy="64" rx="8" ry="5" fill="rgba(255,180,200,0.5)"/>
+      <!-- Antenna -->
+      <line x1="80" y1="20" x2="80" y2="4" stroke="#D8C2FF" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="80" cy="4" r="6" fill="#9F8CFF"/>
+      <!-- Ears -->
+      <rect x="18" y="38" width="16" height="26" rx="8" fill="url(#headGrad)"/>
+      <rect x="126" y="38" width="16" height="26" rx="8" fill="url(#headGrad)"/>
+      <!-- Arms -->
+      <rect x="18" y="98" width="24" height="14" rx="7" fill="url(#bodyGrad)" transform="rotate(-15 18 98)"/>
+      <rect x="118" y="98" width="24" height="14" rx="7" fill="url(#bodyGrad)" transform="rotate(15 118 98)"/>
+      <!-- Feet -->
+      <rect x="50" y="152" width="22" height="16" rx="8" fill="url(#bodyGrad)"/>
+      <rect x="88" y="152" width="22" height="16" rx="8" fill="url(#bodyGrad)"/>
+      <!-- Crown / hat decoration -->
+      <path d="M55 22 L65 8 L80 18 L95 8 L105 22" stroke="#FFD36E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <defs>
+        <linearGradient id="headGrad" x1="32" y1="20" x2="128" y2="96" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#AFCBFF"/>
+          <stop offset="100%" stop-color="#D8C2FF"/>
+        </linearGradient>
+        <linearGradient id="bodyGrad" x1="40" y1="90" x2="120" y2="160" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#BEEFE6"/>
+          <stop offset="100%" stop-color="#C8E3FF"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="speech-bubble">Hi! Are you ready to learn, play, and grow today? 🌟</div>
+  </div>
+
+  <div class="mode-cards">
+    <div class="mode-card child" onclick="selectMode('child')">
+      <span class="mode-icon">🧒</span>
+      <div class="mode-title">Child Mode</div>
+      <div class="mode-desc">Games, exercises, and fun with NeuroBot!</div>
+      <div class="mode-btn">Let's Go! →</div>
+    </div>
+    <div class="mode-card parent" onclick="selectMode('parent')">
+      <span class="mode-icon">👩‍⚕️</span>
+      <div class="mode-title">Parent / Therapist</div>
+      <div class="mode-desc">Track progress, reports, and analytics dashboard.</div>
+      <div class="mode-btn" style="background:linear-gradient(135deg,#A7E8D6,#7DA8FF)">View Dashboard →</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     CHILD APP SHELL
+══════════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- BOTTOM NAV -->
+  <nav id="bottom-nav">
+    <div class="nav-item" onclick="showScreen('profile')" id="nav-profile">
+      <span class="nav-icon">👤</span><span class="nav-label">Profile</span>
+    </div>
+    <div class="nav-item" onclick="showScreen('neurobot')" id="nav-neurobot">
+      <span class="nav-icon">🤖</span><span class="nav-label">NeuroBot</span>
+    </div>
+    <div class="nav-item" onclick="showScreen('room')" id="nav-room">
+      <span class="nav-icon">🏠</span><span class="nav-label">Room</span>
+    </div>
+    <div class="nav-item active" onclick="showScreen('home')" id="nav-home">
+      <span class="nav-icon">⭐</span><span class="nav-label">Home</span>
+    </div>
+    <div class="nav-item" onclick="showScreen('analytics')" id="nav-analytics">
+      <span class="nav-icon">📊</span><span class="nav-label">Analytics</span>
+    </div>
+    <div class="nav-item" onclick="showScreen('premium')" id="nav-premium">
+      <span class="nav-icon">💎</span><span class="nav-label">Premium</span>
+    </div>
+    <div class="nav-item" onclick="showScreen('settings')" id="nav-settings">
+      <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+    </div>
+  </nav>
+
+  <!-- ── HOME SCREEN ── -->
+  <div class="screen active" id="screen-home">
+    <div class="home-hero glass">
+      <div class="home-hero-text">
+        <h2 id="home-greeting">Hello! Ready to practice today? 🌸</h2>
+        <p>You're doing amazing! Keep up the great work.</p>
+        <button class="btn-primary" style="margin-top:14px" onclick="showScreen('exercises')">Start Practicing →</button>
+      </div>
+      <div class="home-hero-bot">
+        <svg width="80" height="90" viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="90" width="80" height="70" rx="20" fill="url(#bodyGrad2)"/>
+          <rect x="54" y="104" width="52" height="36" rx="12" fill="rgba(255,255,255,0.4)"/>
+          <rect x="32" y="20" width="96" height="76" rx="28" fill="url(#headGrad2)"/>
+          <ellipse cx="60" cy="52" rx="13" ry="15" fill="white"/>
+          <ellipse cx="100" cy="52" rx="13" ry="15" fill="white"/>
+          <circle cx="62" cy="54" r="7" fill="#7DA8FF"/>
+          <circle cx="102" cy="54" r="7" fill="#7DA8FF"/>
+          <circle cx="64" cy="52" r="3" fill="#2D2D4E"/>
+          <circle cx="104" cy="52" r="3" fill="#2D2D4E"/>
+          <path d="M66 72 Q80 84 94 72" stroke="#2D2D4E" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <line x1="80" y1="20" x2="80" y2="4" stroke="#D8C2FF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="80" cy="4" r="6" fill="#9F8CFF"/>
+          <defs>
+            <linearGradient id="headGrad2" x1="32" y1="20" x2="128" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#AFCBFF"/><stop offset="100%" stop-color="#D8C2FF"/></linearGradient>
+            <linearGradient id="bodyGrad2" x1="40" y1="90" x2="120" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#BEEFE6"/><stop offset="100%" stop-color="#C8E3FF"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stat-grid" id="stat-grid">
+      <div class="stat-card glass">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-val" id="stat-xp">0</div>
+        <div class="stat-lbl">Total XP</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-val" id="stat-level">1</div>
+        <div class="stat-lbl">Level</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-val" id="stat-streak">0</div>
+        <div class="stat-lbl">Day Streak</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-val" id="stat-done">0/5</div>
+        <div class="stat-lbl">Today's Goal</div>
+      </div>
+    </div>
+
+    <div class="xp-bar-wrap glass">
+      <div class="xp-bar-label"><span>Level <span id="xp-level-lbl">1</span></span><span id="xp-progress-lbl">0 / 500 XP</span></div>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="xp-bar-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Emotion Tracker -->
+    <div class="glass" style="padding:20px;margin-bottom:20px">
+      <div class="page-title" style="font-size:18px;margin-bottom:4px">💭 How are you feeling today?</div>
+      <div class="emotion-grid" id="emotion-grid">
+        <div class="emo-btn" onclick="selectEmotion('happy','😊')"><span style="font-size:28px">😊</span><span>Happy</span></div>
+        <div class="emo-btn" onclick="selectEmotion('excited','😄')"><span style="font-size:28px">😄</span><span>Excited</span></div>
+        <div class="emo-btn" onclick="selectEmotion('neutral','😐')"><span style="font-size:28px">😐</span><span>Neutral</span></div>
+        <div class="emo-btn" onclick="selectEmotion('sad','😔')"><span style="font-size:28px">😔</span><span>Sad</span></div>
+        <div class="emo-btn" onclick="selectEmotion('tired','😴')"><span style="font-size:28px">😴</span><span>Tired</span></div>
+      </div>
+      <textarea class="emo-note" id="emo-note" placeholder="Leave a note for today..."></textarea>
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="saveEmotion()">💾 Save Feeling</button>
+        <button class="btn-secondary" id="mic-sim-btn" onclick="toggleMicSim()">🎙️ Record Voice</button>
+      </div>
+      <div id="mic-sim-feedback" style="font-size:13px;color:var(--text-mid);font-weight:700;margin-top:8px;display:none">🎙️ Recording... Click again to stop.</div>
+    </div>
+
+    <!-- Quick nav cards -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="glass" style="padding:18px;cursor:pointer;transition:all .3s;text-align:center" onclick="showScreen('exercises')" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:32px;margin-bottom:8px">📚</div>
+        <div style="font-weight:800;font-size:15px">Exercises</div>
+        <div style="font-size:12px;color:var(--text-mid);font-weight:600;margin-top:4px">Practice speech</div>
+      </div>
+      <div class="glass" style="padding:18px;cursor:pointer;transition:all .3s;text-align:center" onclick="showScreen('games')" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+        <div style="font-size:32px;margin-bottom:8px">🎮</div>
+        <div style="font-weight:800;font-size:15px">Mini Games</div>
+        <div style="font-size:12px;color:var(--text-mid);font-weight:600;margin-top:4px">Play & learn</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EXERCISES SCREEN ── -->
+  <div class="screen" id="screen-exercises">
+    <div class="page-header">
+      <div class="page-title">📚 Speech Exercises</div>
+      <div class="page-subtitle">Complete exercises to earn XP and unlock new levels!</div>
+    </div>
+    <div class="exercises-grid" id="exercises-grid"></div>
+  </div>
+
+  <!-- ── GAMES SCREEN ── -->
+  <div class="screen" id="screen-games">
+    <div class="page-header">
+      <div class="page-title">🎮 Mini Games</div>
+      <div class="page-subtitle">Play games and practice while having fun!</div>
+    </div>
+    <div class="games-grid" id="games-grid"></div>
+  </div>
+
+  <!-- ── NEUROBOT SCREEN ── -->
+  <div class="screen" id="screen-neurobot">
+    <div class="page-header">
+      <div class="page-title">🤖 NeuroBot</div>
+      <div class="page-subtitle">Your personal learning companion!</div>
+    </div>
+    <div class="bot-screen-wrap">
+      <div class="bot-main">
+        <div class="bot-dialogue-box">
+          <div class="bot-msgs" id="bot-msgs"></div>
+          <div class="bot-input-row">
+            <input class="bot-input" id="bot-input" placeholder="Say something to NeuroBot..." onkeydown="if(event.key==='Enter')sendBotMsg()"/>
+            <button class="bot-send" onclick="sendBotMsg()">Send →</button>
+          </div>
+        </div>
+      </div>
+      <div style="flex-shrink:0">
+        <svg width="120" height="135" viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="90" width="80" height="70" rx="20" fill="url(#bodyGrad3)"/>
+          <rect x="54" y="104" width="52" height="36" rx="12" fill="rgba(255,255,255,0.4)"/>
+          <rect x="32" y="20" width="96" height="76" rx="28" fill="url(#headGrad3)"/>
+          <ellipse cx="60" cy="52" rx="13" ry="15" fill="white"/>
+          <ellipse cx="100" cy="52" rx="13" ry="15" fill="white"/>
+          <circle cx="62" cy="54" r="7" fill="#7DA8FF"/><circle cx="102" cy="54" r="7" fill="#7DA8FF"/>
+          <circle cx="64" cy="52" r="3" fill="#2D2D4E"/><circle cx="104" cy="52" r="3" fill="#2D2D4E"/>
+          <circle cx="65" cy="50" r="1.5" fill="white"/><circle cx="105" cy="50" r="1.5" fill="white"/>
+          <path d="M66 72 Q80 84 94 72" stroke="#2D2D4E" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="44" cy="64" rx="8" ry="5" fill="rgba(255,180,200,0.5)"/>
+          <ellipse cx="116" cy="64" rx="8" ry="5" fill="rgba(255,180,200,0.5)"/>
+          <line x1="80" y1="20" x2="80" y2="4" stroke="#D8C2FF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="80" cy="4" r="6" fill="#9F8CFF"/>
+          <rect x="18" y="98" width="24" height="14" rx="7" fill="url(#bodyGrad3)" transform="rotate(-15 18 98)"/>
+          <rect x="118" y="98" width="24" height="14" rx="7" fill="url(#bodyGrad3)" transform="rotate(15 118 98)"/>
+          <defs>
+            <linearGradient id="headGrad3" x1="32" y1="20" x2="128" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#AFCBFF"/><stop offset="100%" stop-color="#D8C2FF"/></linearGradient>
+            <linearGradient id="bodyGrad3" x1="40" y1="90" x2="120" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#BEEFE6"/><stop offset="100%" stop-color="#C8E3FF"/></linearGradient>
+          </defs>
+        </svg>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          <button class="btn-secondary" style="font-size:12px;padding:8px 14px" onclick="botSuggest('practice')">🎯 Practice tip?</button>
+          <button class="btn-secondary" style="font-size:12px;padding:8px 14px" onclick="botSuggest('encourage')">💪 Encourage me!</button>
+          <button class="btn-secondary" style="font-size:12px;padding:8px 14px" onclick="botSuggest('game')">🎮 Game idea?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ROOM SCREEN ── -->
+  <div class="screen" id="screen-room">
+    <div class="page-header">
+      <div class="page-title">🏠 NeuroBot's Room</div>
+      <div class="page-subtitle">Your room grows as you earn XP!</div>
+    </div>
+    <div class="room-outer glass">
+      <div id="room-canvas-wrap">
+        <canvas id="room-canvas" width="640" height="400"></canvas>
+      </div>
+      <div class="room-info">
+        <div class="room-stat">Room Level: <span id="room-level-lbl">1</span></div>
+        <div class="room-stat">Items: <span id="room-items-lbl">2</span></div>
+        <div class="room-stat">Next unlock at: <span id="room-next-lbl">100 XP</span></div>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn-primary" onclick="showScreen('shop')">🛒 Visit Shop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SHOP SCREEN ── -->
+  <div class="screen" id="screen-shop">
+    <div class="page-header">
+      <div class="page-title">🛒 Shop</div>
+      <div class="page-subtitle">Spend XP to decorate your room! You have <span id="shop-xp-display" style="color:var(--accent-purple);font-weight:900">0</span> XP</div>
+    </div>
+    <div class="shop-tabs" id="shop-tabs">
+      <button class="shop-tab active" onclick="filterShop('all')">All</button>
+      <button class="shop-tab" onclick="filterShop('furniture')">🪑 Furniture</button>
+      <button class="shop-tab" onclick="filterShop('decoration')">🎨 Decor</button>
+      <button class="shop-tab" onclick="filterShop('outfit')">👕 Outfits</button>
+      <button class="shop-tab" onclick="filterShop('accessory')">🎀 Accessories</button>
+    </div>
+    <div class="shop-grid" id="shop-grid"></div>
+  </div>
+
+  <!-- ── ANALYTICS SCREEN ── -->
+  <div class="screen" id="screen-analytics">
+    <div class="page-header">
+      <div class="page-title">📊 Weekly Analytics</div>
+      <div class="page-subtitle">Your progress at a glance</div>
+    </div>
+    <div class="analytics-grid">
+      <div class="analytics-card glass">
+        <h3>Weekly Success Rate</h3>
+        <div class="big-stat" id="an-success">0%</div>
+        <div class="big-stat-sub">correct exercises this week</div>
+        <div class="trend-up" id="an-success-trend">↑ improving!</div>
+      </div>
+      <div class="analytics-card glass">
+        <h3>Total XP This Week</h3>
+        <div class="big-stat" id="an-xp-week">0</div>
+        <div class="big-stat-sub">XP earned</div>
+      </div>
+      <div class="analytics-card glass">
+        <h3>Current Streak</h3>
+        <div class="big-stat" id="an-streak">🔥 0</div>
+        <div class="big-stat-sub">days in a row</div>
+      </div>
+      <div class="analytics-card glass">
+        <h3>Exercises Completed</h3>
+        <div class="big-stat" id="an-exercises">0</div>
+        <div class="big-stat-sub">total this week</div>
+      </div>
+    </div>
+    <!-- Charts -->
+    <div class="analytics-grid">
+      <div class="analytics-card glass" style="grid-column:span 2">
+        <h3>XP Progress (Last 7 Days)</h3>
+        <canvas class="chart-canvas" id="chart-xp"></canvas>
+      </div>
+      <div class="analytics-card glass">
+        <h3>Emotion History</h3>
+        <canvas class="chart-canvas" id="chart-emotion"></canvas>
+      </div>
+      <div class="analytics-card glass">
+        <h3>Exercise Breakdown</h3>
+        <canvas class="chart-canvas" id="chart-exercises"></canvas>
+      </div>
+    </div>
+    <div class="analytics-card glass" style="padding:20px">
+      <h3>Weekly Summary</h3>
+      <p id="weekly-summary-text" style="font-size:14px;font-weight:600;color:var(--text-mid);line-height:1.7"></p>
+    </div>
+  </div>
+
+  <!-- ── PROFILE SCREEN ── -->
+  <div class="screen" id="screen-profile">
+    <div class="profile-hero glass">
+      <div class="avatar-ring" id="profile-avatar">🌸</div>
+      <input class="profile-name-input" id="profile-name" value="Little Star" onchange="saveProfile()"/>
+      <div style="font-size:13px;color:var(--text-mid);font-weight:700;margin-top:4px">Tap name to edit</div>
+      <div style="display:flex;gap:16px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+        <div style="text-align:center"><div style="font-family:'Fredoka One',sans-serif;font-size:24px" id="prof-level">1</div><div style="font-size:12px;color:var(--text-mid);font-weight:700">Level</div></div>
+        <div style="text-align:center"><div style="font-family:'Fredoka One',sans-serif;font-size:24px" id="prof-xp">0</div><div style="font-size:12px;color:var(--text-mid);font-weight:700">Total XP</div></div>
+        <div style="text-align:center"><div style="font-family:'Fredoka One',sans-serif;font-size:24px" id="prof-streak">🔥 0</div><div style="font-size:12px;color:var(--text-mid);font-weight:700">Streak</div></div>
+        <div style="text-align:center"><div style="font-family:'Fredoka One',sans-serif;font-size:24px" id="prof-exercises">0</div><div style="font-size:12px;color:var(--text-mid);font-weight:700">Exercises</div></div>
+      </div>
+    </div>
+    <div class="page-title" style="margin-bottom:14px">🏅 Achievements</div>
+    <div class="achievements-grid" id="achievements-grid"></div>
+  </div>
+
+  <!-- ── PREMIUM SCREEN ── -->
+  <div class="screen" id="screen-premium">
+    <div class="premium-hero">
+      <h2>✨ NeuroBloom Premium</h2>
+      <p>Unlock every feature and accelerate your child's progress</p>
+    </div>
+    <div class="plan-cards" id="plan-cards"></div>
+  </div>
+
+  <!-- ── SETTINGS SCREEN ── -->
+  <div class="screen" id="screen-settings">
+    <div class="page-header">
+      <div class="page-title">⚙️ Settings</div>
+      <div class="page-subtitle">Customize your NeuroBloom experience</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="glass" style="padding:20px">
+        <div style="font-weight:800;margin-bottom:8px">👤 Avatar</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span style="font-size:28px;cursor:pointer" onclick="setAvatar('🌸')">🌸</span>
+          <span style="font-size:28px;cursor:pointer" onclick="setAvatar('⭐')">⭐</span>
+          <span style="font-size:28px;cursor:pointer" onclick="setAvatar('🦋')">🦋</span>
+          <span style="font-size:28px;cursor:pointer" onclick="setAvatar('🐬')">🐬</span>
+          <span style="font-size:28px;cursor:pointer" onclick="setAvatar('🦄')">🦄</span>
+          <span style="font-size:28px;cursor:pointer" onclick="setAvatar('🌈')">🌈</span>
+          <span style="font-size:28px;cursor:pointer" onclick="setAvatar('🐼')">🐼</span>
+          <span style="font-size:28px;cursor:pointer" onclick="setAvatar('🦊')">🦊</span>
+        </div>
+      </div>
+      <div class="glass" style="padding:20px">
+        <div style="font-weight:800;margin-bottom:12px">🔔 Notifications</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--text-mid);cursor:pointer">
+            <input type="checkbox" checked id="set-daily" style="accent-color:var(--accent-purple);width:16px;height:16px"> Daily practice reminder
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--text-mid);cursor:pointer">
+            <input type="checkbox" checked id="set-streak" style="accent-color:var(--accent-purple);width:16px;height:16px"> Streak alerts
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--text-mid);cursor:pointer">
+            <input type="checkbox" id="set-parent" style="accent-color:var(--accent-purple);width:16px;height:16px"> Parent weekly report
+          </label>
+        </div>
+      </div>
+      <div class="glass" style="padding:20px">
+        <div style="font-weight:800;margin-bottom:12px">🗑️ Data</div>
+        <button class="btn-secondary" onclick="resetData()">Reset All Progress</button>
+      </div>
+      <div class="glass" style="padding:20px">
+        <div style="font-weight:800;margin-bottom:4px">ℹ️ About</div>
+        <div style="font-size:13px;color:var(--text-mid);font-weight:600;line-height:1.7">NeuroBloom v1.0<br>An educational speech development app for children.<br>Made with ❤️ for every child.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end #app -->
+
+<!-- ══════════════════════════════════════════════════════
+     PARENT / THERAPIST APP
+══════════════════════════════════════════════════════ -->
+<div id="parent-app">
+  <div class="parent-header">
+    <h1>📋 Parent & Therapist Dashboard</h1>
+    <button class="parent-exit" onclick="exitParentMode()">← Back to Welcome</button>
+  </div>
+  <div class="parent-grid">
+    <div class="parent-card glass">
+      <h3>Child Overview</h3>
+      <div style="font-family:'Fredoka One',sans-serif;font-size:22px;margin-bottom:4px" id="par-child-name">Little Star</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+        <div><div style="font-family:'Fredoka One',sans-serif;font-size:28px" id="par-level">1</div><div style="font-size:12px;font-weight:700;color:var(--text-mid)">Level</div></div>
+        <div><div style="font-family:'Fredoka One',sans-serif;font-size:28px" id="par-xp">0</div><div style="font-size:12px;font-weight:700;color:var(--text-mid)">Total XP</div></div>
+        <div><div style="font-family:'Fredoka One',sans-serif;font-size:28px" id="par-streak">0</div><div style="font-size:12px;font-weight:700;color:var(--text-mid)">Streak</div></div>
+      </div>
+    </div>
+    <div class="parent-card glass">
+      <h3>Weekly Progress</h3>
+      <canvas class="chart-canvas" id="par-chart-week"></canvas>
+    </div>
+    <div class="parent-card glass">
+      <h3>Speech Progress</h3>
+      <div id="par-speech-progress" style="display:flex;flex-direction:column;gap:8px;margin-top:4px"></div>
+    </div>
+    <div class="parent-card glass">
+      <h3>Emotion History</h3>
+      <canvas class="chart-canvas" id="par-chart-emotion"></canvas>
+    </div>
+    <div class="parent-card glass" style="grid-column:span 2">
+      <h3>Observation Notes</h3>
+      <textarea class="obs-textarea" id="obs-notes" placeholder="Write your observations here..."></textarea>
+      <button class="btn-primary" style="margin-top:10px" onclick="saveObsNotes()">💾 Save Notes</button>
+    </div>
+    <div class="parent-card glass">
+      <h3>Usage & Activity</h3>
+      <div id="par-usage" style="font-size:14px;font-weight:600;color:var(--text-mid);line-height:1.9"></div>
+    </div>
+    <div class="parent-card glass">
+      <h3>Premium Status</h3>
+      <div id="par-premium-status" style="font-size:16px;font-weight:700;color:var(--text-dark)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     GAME SCREENS (injected dynamically)
+══════════════════════════════════════════════════════ -->
+<div id="game-container" class="hidden"></div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   NEUROBLOOM – COMPLETE APPLICATION LOGIC
+   ═══════════════════════════════════════════════════════════ */
+
+// ── STATE ─────────────────────────────────────────────────
+let state = {
+  xp: 0, level: 1, streak: 0, todayDone: 0, totalExercises: 0,
+  emotion: null, emotionNote: '',
+  emotions: [],   // [{date,emotion,note}]
+  xpHistory: [],  // last 7 days XP
+  exercisesDone: {},
+  shopOwned: [],
+  roomItems: [],
+  premiumPlan: null,
+  profileName: 'Little Star',
+  avatar: '🌸',
+  lastLogin: null,
+  obsNotes: '',
+  weeklyXP: [0,0,0,0,0,0,0],
+  exerciseStats: {letters:0,syllables:0,verbs:0,adjectives:0,nouns:0,words:0,sentences:0,lip:0,tongue:0}
+};
+
+function loadState(){
+  try{const s=localStorage.getItem('nb_state');if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
+}
+function saveState(){
+  try{localStorage.setItem('nb_state',JSON.stringify(state));}catch(e){}
+}
+
+// ── STREAK ────────────────────────────────────────────────
+function checkStreak(){
+  const today=new Date().toDateString();
+  if(state.lastLogin!==today){
+    const yesterday=new Date(Date.now()-86400000).toDateString();
+    if(state.lastLogin===yesterday){state.streak++;}
+    else if(state.lastLogin!==today){if(!state.lastLogin)state.streak=1;else state.streak=1;}
+    state.lastLogin=today;
+    state.todayDone=0;
+    // shift weekly XP
+    state.weeklyXP.push(0);
+    if(state.weeklyXP.length>7)state.weeklyXP.shift();
+    saveState();
+  }
+}
+
+// ── XP / LEVEL ────────────────────────────────────────────
+function addXP(amount, label){
+  state.xp+=amount;
+  state.weeklyXP[state.weeklyXP.length-1]=(state.weeklyXP[state.weeklyXP.length-1]||0)+amount;
+  // level up
+  const xpNeeded=state.level*500;
+  if(state.xp>=xpNeeded){state.level++;showToast('🎉 Level Up! You\'re now Level '+state.level,'#FFD36E');}
+  state.todayDone=Math.min(state.todayDone+1,5);
+  saveState();
+  updateAllUI();
+  showXPPopup('+'+amount+' XP');
+}
+
+function showXPPopup(text){
+  const el=document.createElement('div');
+  el.className='xp-popup';el.textContent=text;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+
+// ── UI UPDATES ────────────────────────────────────────────
+function updateAllUI(){
+  // stats
+  const xpForLevel=state.level*500;
+  const xpInLevel=state.xp-((state.level-1)*500);
+  const pct=Math.min(100,Math.round(xpInLevel/xpForLevel*100));
+  el('stat-xp').textContent=state.xp;
+  el('stat-level').textContent=state.level;
+  el('stat-streak').textContent=state.streak;
+  el('stat-done').textContent=state.todayDone+'/5';
+  el('xp-level-lbl').textContent=state.level;
+  el('xp-progress-lbl').textContent=xpInLevel+' / '+xpForLevel+' XP';
+  el('xp-bar-fill').style.width=pct+'%';
+  // profile
+  el('prof-level').textContent=state.level;
+  el('prof-xp').textContent=state.xp;
+  el('prof-streak').textContent='🔥'+state.streak;
+  el('prof-exercises').textContent=state.totalExercises;
+  el('profile-name').value=state.profileName;
+  el('profile-avatar').textContent=state.avatar;
+  // analytics
+  el('an-success').textContent=state.totalExercises>0?Math.min(100,Math.round((state.totalExercises/(state.totalExercises+2))*100))+'%':'0%';
+  el('an-xp-week').textContent=state.weeklyXP.reduce((a,b)=>a+b,0);
+  el('an-streak').textContent='🔥 '+state.streak;
+  el('an-exercises').textContent=state.totalExercises;
+  // shop xp
+  el('shop-xp-display').textContent=state.xp;
+  // greeting
+  const hour=new Date().getHours();
+  const greet=hour<12?'Good morning':'hour<17?'Good afternoon':'Good evening';
+  el('home-greeting').textContent=(hour<12?'Good morning':'hour<17?'Good afternoon':'Good evening')+'! '+state.profileName+' 🌸';
+  // room
+  updateRoom();
+  // parent
+  el('par-child-name').textContent=state.profileName;
+  el('par-level').textContent=state.level;
+  el('par-xp').textContent=state.xp;
+  el('par-streak').textContent=state.streak;
+}
+
+// helper
+function el(id){return document.getElementById(id);}
+
+// ── NAVIGATION ────────────────────────────────────────────
+let currentScreen='home';
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const screen=el('screen-'+name);
+  if(screen){screen.classList.add('active');currentScreen=name;}
+  const navItem=el('nav-'+name);
+  if(navItem)navItem.classList.add('active');
+  // special init
+  if(name==='analytics')initCharts();
+  if(name==='room')drawRoom();
+  if(name==='achievements'||name==='profile')renderAchievements();
+  if(name==='shop')renderShop();
+  if(name==='premium')renderPlans();
+  if(name==='neurobot')initBot();
+  if(name==='exercises')renderExercises();
+  if(name==='games')renderGames();
+}
+
+// ── WELCOME / MODE SELECTION ──────────────────────────────
+function selectMode(mode){
+  const ws=el('welcome-screen');
+  ws.classList.add('fade-out');
+  setTimeout(()=>{
+    ws.classList.add('hidden');
+    if(mode==='child'){
+      el('app').classList.add('visible');
+      showScreen('home');
+    } else {
+      el('parent-app').classList.add('visible');
+      initParentDash();
+    }
+  },600);
+}
+
+function exitParentMode(){
+  el('parent-app').classList.remove('visible');
+  el('app').classList.remove('visible');
+  const ws=el('welcome-screen');
+  ws.classList.remove('hidden');
+  ws.classList.remove('fade-out');
+}
+
+// ── EMOTION ───────────────────────────────────────────────
+let selectedEmotion=null;
+function selectEmotion(name,emoji){
+  selectedEmotion={name,emoji};
+  document.querySelectorAll('.emo-btn').forEach(b=>b.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+}
+function saveEmotion(){
+  if(!selectedEmotion){showToast('Please select a feeling first! 💭');return;}
+  const note=el('emo-note').value;
+  state.emotions.push({date:new Date().toISOString(),emotion:selectedEmotion,note});
+  saveState();
+  showToast('Feeling saved! '+selectedEmotion.emoji);
+  addXP(10,'emotion');
+}
+let micActive=false;
+function toggleMicSim(){
+  micActive=!micActive;
+  const fb=el('mic-sim-feedback');
+  const btn=el('mic-sim-btn');
+  if(micActive){fb.style.display='block';btn.textContent='⏹️ Stop Recording';}
+  else{fb.style.display='none';btn.textContent='🎙️ Record Voice';showToast('Voice recorded! 🎙️');addXP(15,'voice');}
+}
+
+// ── EXERCISES ─────────────────────────────────────────────
+const EXERCISES=[
+  {id:'letters',icon:'🔤',title:'Letters',sub:'Learn alphabet sounds',xp:20,level:1,category:'letters'},
+  {id:'syllables',icon:'🎵',title:'Syllables',sub:'Ba, Ma, Pa, Ta...',xp:25,level:1,category:'syllables'},
+  {id:'verbs',icon:'🏃',title:'Verbs',sub:'Run, Jump, Play...',xp:30,level:2,category:'verbs'},
+  {id:'adjectives',icon:'🌈',title:'Adjectives',sub:'Big, Small, Red...',xp:30,level:3,category:'adjectives'},
+  {id:'nouns',icon:'🍎',title:'Nouns',sub:'Apple, Cat, Ball...',xp:30,level:3,category:'nouns'},
+  {id:'words',icon:'📝',title:'Words',sub:'Create full words',xp:40,level:4,category:'words'},
+  {id:'sentences',icon:'💬',title:'Sentences',sub:'Complete sentences',xp:50,level:5,category:'sentences'},
+  {id:'lip',icon:'👄',title:'Lip Exercises',sub:'Strengthen lip muscles',xp:20,level:1,category:'lip'},
+  {id:'tongue',icon:'👅',title:'Tongue Moves',sub:'Tongue placement',xp:20,level:1,category:'tongue'},
+  {id:'repeat',icon:'🔁',title:'Speech Repeat',sub:'Echo practice',xp:25,level:2,category:'repeat'},
+];
+
+const EX_DATA={
+  letters:{prompt:'Which letter is this?',items:[
+    {q:'🅰️ A',a:'A',choices:['A','B','C','D']},{q:'🅱️ B',a:'B',choices:['D','B','P','R']},
+    {q:'Letter that says "Sssss"',a:'S',choices:['S','Z','C','X']},{q:'Letter that says "Mmm"',a:'M',choices:['N','M','W','V']},
+  ]},
+  syllables:{prompt:'How many syllables?',items:[
+    {q:'🐘 Elephant',a:'3',choices:['1','2','3','4']},{q:'🐱 Cat',a:'1',choices:['1','2','3','4']},
+    {q:'🦋 Butterfly',a:'3',choices:['2','3','4','5']},{q:'🍌 Banana',a:'3',choices:['1','2','3','4']},
+  ]},
+  verbs:{prompt:'What action is shown?',items:[
+    {q:'🏃‍♂️',a:'Running',choices:['Running','Sleeping','Eating','Flying']},{q:'🏊‍♀️',a:'Swimming',choices:['Swimming','Walking','Jumping','Sitting']},
+    {q:'📖',a:'Reading',choices:['Writing','Reading','Drawing','Singing']},{q:'🎵',a:'Singing',choices:['Dancing','Clapping','Singing','Laughing']},
+  ]},
+  adjectives:{prompt:'Which word describes it best?',items:[
+    {q:'🐘 vs 🐜',a:'Big',choices:['Big','Fast','Loud','Soft']},{q:'🔴 Circle',a:'Round',choices:['Square','Round','Sharp','Flat']},
+    {q:'☀️',a:'Bright',choices:['Dark','Cold','Bright','Quiet']},{q:'🧊',a:'Cold',choices:['Hot','Cold','Wet','Dry']},
+  ]},
+  nouns:{prompt:'Name this object!',items:[
+    {q:'🍎',a:'Apple',choices:['Apple','Orange','Banana','Grape']},{q:'🐶',a:'Dog',choices:['Cat','Dog','Bird','Fish']},
+    {q:'🚗',a:'Car',choices:['Bus','Truck','Car','Bike']},{q:'⚽',a:'Ball',choices:['Ball','Bat','Kite','Toy']},
+  ]},
+  words:{prompt:'Complete the word!',items:[
+    {q:'C _ T',a:'A',choices:['A','U','O','E']},{q:'D _ G',a:'O',choices:['A','O','I','U']},
+    {q:'S _ N',a:'U',choices:['A','E','U','O']},{q:'B _ D',a:'E',choices:['E','I','A','U']},
+  ]},
+  sentences:{prompt:'Complete the sentence!',items:[
+    {q:'The cat is ___',a:'sleeping',choices:['sleeping','running','flying','swimming']},
+    {q:'I want to ___',a:'play',choices:['eat','play','sleep','read']},
+    {q:'The sky is ___',a:'blue',choices:['green','red','blue','black']},
+    {q:'She ___ to school',a:'goes',choices:['go','goes','gone','going']},
+  ]},
+  lip:{prompt:'Lip exercise!',items:[
+    {q:'Say: "Pa-Pa-Pa" 5 times 👄',a:'done',choices:['I did it! ✓','Skip']},
+    {q:'Stretch lips wide and hold 😁',a:'done',choices:['Done! ✓','Skip']},
+    {q:'Press lips together and pop! 💋',a:'done',choices:['Great! ✓','Skip']},
+    {q:'Say: "Ba-Ba-Ba" slowly 👄',a:'done',choices:['Finished! ✓','Skip']},
+  ]},
+  tongue:{prompt:'Tongue exercise!',items:[
+    {q:'Tongue tip touches top teeth 👅',a:'done',choices:['Done! ✓','Skip']},
+    {q:'Touch each corner of mouth',a:'done',choices:['Did it! ✓','Skip']},
+    {q:'Say: "La-La-La" 5 times',a:'done',choices:['Completed! ✓','Skip']},
+    {q:'Roll tongue and click! 👅',a:'done',choices:['Rolled it! ✓','Skip']},
+  ]},
+  repeat:{prompt:'Repeat after NeuroBot!',items:[
+    {q:'"Hello, how are you?"',a:'done',choices:['I said it! ✓','Try again']},
+    {q:'"The big red ball"',a:'done',choices:['Said it! ✓','Try again']},
+    {q:'"One, two, three, go!"',a:'done',choices:['Done! ✓','Try again']},
+    {q:'"I love to learn words"',a:'done',choices:['Repeated! ✓','Try again']},
+  ]},
+};
+
+function renderExercises(){
+  const grid=el('exercises-grid');
+  if(!grid)return;
+  grid.innerHTML='';
+  EXERCISES.forEach(ex=>{
+    const locked=ex.level>state.level;
+    const done=state.exercisesDone[ex.id]||0;
+    const pct=Math.round((done/4)*100);
+    const card=document.createElement('div');
+    card.className='ex-card glass'+(locked?' locked':'');
+    card.innerHTML=`
+      <div class="ex-icon">${ex.icon}</div>
+      <div class="ex-title">${ex.title}</div>
+      <div class="ex-sub">${ex.sub}</div>
+      <div class="ex-xp">+${ex.xp} XP</div>
+      ${locked?'<div class="lock-badge">🔒</div>':'<div class="progress-badge">${pct}%</div>'}
+    `;
+    if(!locked)card.onclick=()=>openExercise(ex);
+    grid.appendChild(card);
+  });
+}
+
+let activeExercise=null,exIdx=0,exScore=0,exItems=[];
+function openExercise(ex){
+  activeExercise=ex;
+  const data=EX_DATA[ex.id];
+  exItems=[...data.items].sort(()=>Math.random()-.5).slice(0,4);
+  exIdx=0;exScore=0;
+  showExModal();
+}
+function showExModal(){
+  const ex=activeExercise,item=exItems[exIdx];
+  const overlay=document.createElement('div');
+  overlay.className='modal-overlay';
+  overlay.id='ex-modal';
+  overlay.innerHTML=`
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-title">${ex.icon} ${ex.title}</div>
+      <div style="font-size:13px;font-weight:700;color:var(--text-mid);margin-bottom:16px">Question ${exIdx+1} of ${exItems.length}</div>
+      <div style="font-size:20px;font-weight:800;color:var(--text-dark);text-align:center;margin:16px 0;line-height:1.5">${EX_DATA[ex.id].prompt}<br><span style="font-size:28px">${item.q}</span></div>
+      <div class="game-choices" id="ex-choices"></div>
+      <div class="ex-feedback" id="ex-feedback"></div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+        <button class="mic-btn" id="ex-mic" onclick="toggleExMic()" title="Record answer">🎙️</button>
+        <div style="flex:1;display:flex;align-items:center">
+          <input class="ex-input" id="ex-text-input" placeholder="Or type your answer..."/>
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:12px" onclick="submitTextAnswer()">Submit Answer →</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  const choicesEl=overlay.querySelector('#ex-choices');
+  item.choices.forEach(ch=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.textContent=ch;
+    btn.onclick=()=>submitExAnswer(ch,btn);
+    choicesEl.appendChild(btn);
+  });
+}
+function submitExAnswer(answer,btn){
+  const item=exItems[exIdx];
+  const correct=item.a==='done'||answer.toLowerCase().includes(item.a.toLowerCase())||item.a.toLowerCase().includes(answer.toLowerCase());
+  const fb=el('ex-feedback');
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  if(correct){
+    btn.classList.add('correct');
+    fb.textContent='✨ Excellent! Well done!';fb.className='ex-feedback correct';
+    exScore++;
+    if(state.exerciseStats[activeExercise.category]!==undefined)state.exerciseStats[activeExercise.category]++;
+    state.totalExercises++;
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent='❌ Not quite – try the next one!';fb.className='ex-feedback wrong';
+    // highlight correct
+    document.querySelectorAll('.choice-btn').forEach(b=>{if(b.textContent===item.a)b.classList.add('correct');});
+  }
+  setTimeout(()=>{
+    exIdx++;
+    if(exIdx<exItems.length){
+      closeModal();showExModal();
+    } else {
+      closeModal();showExResult();
+    }
+  },1200);
+}
+function submitTextAnswer(){
+  const val=el('ex-text-input')?.value||'';
+  if(!val.trim()){showToast('Type an answer first!');return;}
+  const item=exItems[exIdx];
+  const fakeBtn=document.createElement('button');
+  submitExAnswer(val,fakeBtn);
+}
+let exMicActive=false;
+function toggleExMic(){
+  exMicActive=!exMicActive;
+  const btn=el('ex-mic');
+  if(btn)btn.textContent=exMicActive?'⏹️':'🎙️';
+  if(!exMicActive){
+    // simulate successful recording
+    const item=exItems[exIdx];
+    showToast('🎙️ Voice answer recorded!');
+    setTimeout(()=>submitExAnswer(item.a,document.createElement('button')),400);
+  }
+}
+function showExResult(){
+  const ex=activeExercise;
+  const xpEarned=exScore>0?Math.round(ex.xp*(exScore/exItems.length)):0;
+  state.exercisesDone[ex.id]=(state.exercisesDone[ex.id]||0)+1;
+  if(xpEarned>0)addXP(xpEarned,'exercise');
+  const overlay=document.createElement('div');
+  overlay.className='modal-overlay';overlay.id='ex-modal';
+  const stars=exScore>=3?'⭐⭐⭐':exScore>=2?'⭐⭐':exScore>=1?'⭐':'';
+  overlay.innerHTML=`
+    <div class="modal-box" style="text-align:center">
+      <div class="modal-title" style="text-align:center">${exScore===exItems.length?'🎉 Perfect!':'📊 Exercise Done!'}</div>
+      <div style="font-size:48px;margin:16px 0">${stars||'💪'}</div>
+      <div style="font-family:'Fredoka One',sans-serif;font-size:32px;margin:8px 0">${exScore} / ${exItems.length}</div>
+      <div style="font-size:15px;font-weight:700;color:var(--text-mid);margin-bottom:16px">${xpEarned>0?'+'+xpEarned+' XP earned!':'Keep practicing!'}</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-primary" onclick="closeModal();openExercise(activeExercise)">🔁 Try Again</button>
+        <button class="btn-secondary" onclick="closeModal()">Done</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  if(exScore===exItems.length)launchConfetti();
+}
+function closeModal(){
+  const m=el('ex-modal')||document.querySelector('.modal-overlay');
+  if(m)m.remove();
+}
+
+// ── GAMES ─────────────────────────────────────────────────
+const GAMES=[
+  {id:'train',icon:'🚂',title:'Syllable Train',desc:'Jump on train cars with correct syllables!',xp:60},
+  {id:'stairs',icon:'🪜',title:'Syllable Stairs',desc:'Climb stairs by answering correctly!',xp:50},
+  {id:'fishing',icon:'🎣',title:'Fishing Game',desc:'Catch fish with the right letters!',xp:55},
+  {id:'balloon',icon:'🎈',title:'Balloon Pop',desc:'Inflate balloon with correct answers!',xp:50},
+  {id:'wheel',icon:'🎡',title:'Letter Wheel',desc:'Spin the wheel and make words!',xp:65},
+];
+
+function renderGames(){
+  const grid=el('games-grid');
+  if(!grid)return;
+  grid.innerHTML='';
+  GAMES.forEach(g=>{
+    const card=document.createElement('div');
+    card.className='game-card glass';
+    card.innerHTML=`
+      <div class="game-icon">${g.icon}</div>
+      <div class="game-title">${g.title}</div>
+      <div class="game-desc">${g.desc}</div>
+      <div class="game-xp">Up to +${g.xp} XP</div>`;
+    card.onclick=()=>launchGame(g.id);
+    grid.appendChild(card);
+  });
+}
+
+function launchGame(id){
+  const gc=el('game-container');
+  gc.classList.remove('hidden');
+  gc.innerHTML='';
+  if(id==='train')gameTrain(gc);
+  else if(id==='stairs')gameStairs(gc);
+  else if(id==='fishing')gameFishing(gc);
+  else if(id==='balloon')gameBalloon(gc);
+  else if(id==='wheel')gameWheel(gc);
+}
+function closeGame(){
+  el('game-container').classList.add('hidden');
+  el('game-container').innerHTML='';
+}
+
+/* ── GAME 1: SYLLABLE TRAIN ── */
+function gameTrain(container){
+  const syllables=[['ba','ma','pa','ta'],['ka','la','na','ra'],['da','fa','ga','ha']];
+  let questionIdx=0,score=0,maxQ=6;
+  const flat=syllables.flat().sort(()=>Math.random()-.5);
+  const questions=flat.slice(0,maxQ).map(s=>({target:s,choices:flat.filter(x=>x!==s).sort(()=>Math.random()-.5).slice(0,3).concat(s).sort(()=>Math.random()-.5)}));
+
+  function render(){
+    if(questionIdx>=maxQ){gameWin(container,'Syllable Train',score,maxQ,60);return;}
+    const q=questions[questionIdx];
+    container.innerHTML=`
+      <div class="game-screen">
+        <div class="game-header">
+          <button class="game-back" onclick="closeGame()">← Back</button>
+          <div class="game-title-bar">🚂 Syllable Train</div>
+          <div class="game-score-bar">⭐ ${score}/${maxQ}</div>
+        </div>
+        <div class="game-area">
+          <canvas id="train-canvas" width="580" height="160" style="width:100%;height:auto;border-radius:14px;background:linear-gradient(180deg,#87CEEB,#98D8F0 60%,#6B8F3B 80%,#5A7A2A 100%)"></canvas>
+          <div class="game-question">Which syllable do you see on the train car?<br><span style="font-size:36px;color:var(--accent-purple)">${q.target.toUpperCase()}</span></div>
+          <div class="game-choices" id="train-choices"></div>
+          <div class="ex-feedback" id="train-fb"></div>
+        </div>
+      </div>`;
+    drawTrain(q.target);
+    const cc=el('train-choices');
+    q.choices.forEach(ch=>{
+      const btn=document.createElement('button');
+      btn.className='choice-btn';btn.textContent=ch.toUpperCase();
+      btn.onclick=()=>{
+        const correct=ch===q.target;
+        btn.classList.add(correct?'correct':'wrong');
+        document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+        if(correct){score++;el('train-fb').textContent='🚂 All aboard! Correct!';el('train-fb').style.color='#2ECC71';}
+        else{el('train-fb').textContent='❌ Wrong car! The answer was '+q.target.toUpperCase();el('train-fb').style.color='#E74C3C';}
+        questionIdx++;
+        setTimeout(render,1200);
+      };
+      cc.appendChild(btn);
+    });
+  }
+  render();
+}
+function drawTrain(syl){
+  const c=el('train-canvas');if(!c)return;
+  const ctx=c.getContext('2d');
+  // sky gradient done via CSS
+  // tracks
+  ctx.strokeStyle='#8B7355';ctx.lineWidth=6;
+  ctx.beginPath();ctx.moveTo(0,130);ctx.lineTo(580,130);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,140);ctx.lineTo(580,140);ctx.stroke();
+  // sleepers
+  ctx.fillStyle='#6B4F2A';
+  for(let i=0;i<12;i++){ctx.fillRect(20+i*48,128,30,14);}
+  // engine
+  ctx.fillStyle='#E74C3C';ctx.beginPath();ctx.roundRect(20,80,90,48,8);ctx.fill();
+  ctx.fillStyle='#C0392B';ctx.fillRect(20,68,60,18);
+  ctx.fillStyle='#2D2D4E';ctx.beginPath();ctx.arc(45,130,14,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(90,130,14,0,Math.PI*2);ctx.fill();
+  // car 1
+  ctx.fillStyle='#3498DB';ctx.beginPath();ctx.roundRect(125,88,80,40,8);ctx.fill();
+  ctx.fillStyle='white';ctx.font='bold 18px Nunito';ctx.textAlign='center';
+  ctx.fillText(syl.toUpperCase(),165,115);
+  ctx.fillStyle='#2D2D4E';ctx.beginPath();ctx.arc(145,130,12,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(185,130,12,0,Math.PI*2);ctx.fill();
+  // car 2
+  ctx.fillStyle='#2ECC71';ctx.beginPath();ctx.roundRect(220,88,80,40,8);ctx.fill();
+  ctx.fillStyle='white';ctx.fillText('?',260,115);
+  ctx.fillStyle='#2D2D4E';ctx.beginPath();ctx.arc(240,130,12,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(280,130,12,0,Math.PI*2);ctx.fill();
+  // stickman on engine
+  ctx.strokeStyle='white';ctx.lineWidth=2.5;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(65,70,8,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(65,78);ctx.lineTo(65,95);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(65,83);ctx.lineTo(55,89);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(65,83);ctx.lineTo(75,89);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(65,95);ctx.lineTo(58,108);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(65,95);ctx.lineTo(72,108);ctx.stroke();
+  // smoke
+  ctx.fillStyle='rgba(200,200,200,0.7)';
+  ctx.beginPath();ctx.arc(75,58,7,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(83,50,9,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(93,43,11,0,Math.PI*2);ctx.fill();
+}
+
+/* ── GAME 2: SYLLABLE STAIRS ── */
+function gameStairs(container){
+  let step=0,maxSteps=8,score=0;
+  const syllableQs=[
+    {q:'🐱 "Cat"',a:'1',choices:['1','2','3']},{q:'🦋 "Butterfly"',a:'3',choices:['1','2','3']},
+    {q:'🐘 "Elephant"',a:'3',choices:['2','3','4']},{q:'🌸 "Flower"',a:'2',choices:['1','2','3']},
+    {q:'🍌 "Banana"',a:'3',choices:['2','3','4']},{q:'🏠 "House"',a:'1',choices:['1','2','3']},
+    {q:'🚂 "Train"',a:'1',choices:['1','2','3']},{q:'🦁 "Lion"',a:'2',choices:['1','2','3']},
+  ];
+  let qIdx=0;
+  function render(){
+    if(step>=maxSteps){gameWin(container,'Syllable Stairs',score,maxSteps,50);return;}
+    const q=syllableQs[qIdx%syllableQs.length];
+    container.innerHTML=`
+      <div class="game-screen">
+        <div class="game-header">
+          <button class="game-back" onclick="closeGame()">← Back</button>
+          <div class="game-title-bar">🪜 Syllable Stairs</div>
+          <div class="game-score-bar">Step ${step}/${maxSteps}</div>
+        </div>
+        <div class="game-area">
+          <canvas id="stairs-canvas" width="580" height="200" style="width:100%;height:auto;border-radius:14px"></canvas>
+          <div class="game-question">How many syllables in:<br><span style="font-size:28px">${q.q}</span></div>
+          <div class="game-choices" id="stairs-choices"></div>
+          <div class="ex-feedback" id="stairs-fb"></div>
+        </div>
+      </div>`;
+    drawStairs(step,maxSteps);
+    const cc=el('stairs-choices');
+    q.choices.forEach(ch=>{
+      const btn=document.createElement('button');
+      btn.className='choice-btn';btn.textContent=ch+' syllable'+(ch!=='1'?'s':'');
+      btn.onclick=()=>{
+        const correct=ch===q.a;
+        btn.classList.add(correct?'correct':'wrong');
+        document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+        if(correct){step++;score++;el('stairs-fb').textContent='✅ Correct! Climbing up!';el('stairs-fb').style.color='#2ECC71';}
+        else{step=Math.max(0,step-1);el('stairs-fb').textContent='❌ Oops! Answer was '+q.a+'. Sliding down a step!';el('stairs-fb').style.color='#E74C3C';}
+        qIdx++;
+        setTimeout(render,1300);
+      };
+      cc.appendChild(btn);
+    });
+  }
+  render();
+}
+function drawStairs(step,max){
+  const c=el('stairs-canvas');if(!c)return;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,580,200);
+  const grad=ctx.createLinearGradient(0,0,0,200);
+  grad.addColorStop(0,'#E8EFFF');grad.addColorStop(1,'#F5EEFF');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,580,200);
+  const stairW=58,stairH=18;
+  for(let i=0;i<max;i++){
+    const x=i*stairW,y=200-(i+1)*stairH;
+    ctx.fillStyle=i<step?'#A7E8D6':'rgba(255,255,255,0.7)';
+    ctx.strokeStyle=i<step?'#5ECBA1':'rgba(180,190,220,.5)';
+    ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.roundRect(x,y,stairW-2,stairH-2,4);ctx.fill();ctx.stroke();
+    if(i<step){ctx.fillStyle='#2ECC71';ctx.font='bold 11px Nunito';ctx.textAlign='center';ctx.fillText('✓',x+stairW/2,y+13);}
+  }
+  // stickman
+  const sx=step*stairW+28,sy=200-step*stairH-38;
+  ctx.strokeStyle='#7DA8FF';ctx.lineWidth=2.5;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(sx,sy,8,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='#7DA8FF';ctx.fill();
+  ctx.strokeStyle='#7DA8FF';
+  ctx.beginPath();ctx.moveTo(sx,sy+8);ctx.lineTo(sx,sy+22);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(sx,sy+13);ctx.lineTo(sx-8,sy+19);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(sx,sy+13);ctx.lineTo(sx+8,sy+19);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(sx,sy+22);ctx.lineTo(sx-6,sy+34);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(sx,sy+22);ctx.lineTo(sx+6,sy+34);ctx.stroke();
+}
+
+/* ── GAME 3: FISHING ── */
+function gameFishing(container){
+  let caught=0,target=6,score=0,canvasInterval=null;
+  const fishData=[
+    {letter:'A',emoji:'🐟'},{letter:'B',emoji:'🐠'},{letter:'C',emoji:'🐡'},
+    {letter:'D',emoji:'🦈'},{letter:'E',emoji:'🐳'},{letter:'S',emoji:'🦐'},
+  ];
+  let targetFish=fishData[Math.floor(Math.random()*fishData.length)];
+
+  function render(){
+    if(caught>=target){gameWin(container,'Fishing Game',score,target,55);return;}
+    container.innerHTML=`
+      <div class="game-screen">
+        <div class="game-header">
+          <button class="game-back" onclick="closeGame();if(canvasInterval)clearInterval(canvasInterval);">← Back</button>
+          <div class="game-title-bar">🎣 Fishing Game</div>
+          <div class="game-score-bar">🐟 ${caught}/${target}</div>
+        </div>
+        <div class="game-area">
+          <canvas id="fish-canvas" width="580" height="220" style="width:100%;height:auto;border-radius:14px"></canvas>
+          <div class="game-question">Catch the fish with letter: <span style="font-size:36px;color:var(--accent-blue)">${targetFish.letter}</span></div>
+          <div class="game-choices" id="fish-choices"></div>
+          <div class="ex-feedback" id="fish-fb"></div>
+        </div>
+      </div>`;
+    startFishAnimation();
+    const choices=[...fishData].sort(()=>Math.random()-.5).slice(0,4);
+    if(!choices.find(f=>f.letter===targetFish.letter))choices[0]=targetFish;
+    const cc=el('fish-choices');
+    choices.sort(()=>Math.random()-.5).forEach(f=>{
+      const btn=document.createElement('button');
+      btn.className='choice-btn';btn.textContent=f.emoji+' '+f.letter;
+      btn.onclick=()=>{
+        clearInterval(canvasInterval);
+        const correct=f.letter===targetFish.letter;
+        btn.classList.add(correct?'correct':'wrong');
+        document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+        if(correct){caught++;score++;el('fish-fb').textContent='🎣 Great catch! +1 Fish!';el('fish-fb').style.color='#2ECC71';}
+        else{el('fish-fb').textContent='🐟 That got away! Try again.';el('fish-fb').style.color='#E74C3C';}
+        targetFish=fishData[Math.floor(Math.random()*fishData.length)];
+        setTimeout(render,1200);
+      };
+      cc.appendChild(btn);
+    });
+  }
+  let fishX=0,fishDir=1;
+  function startFishAnimation(){
+    fishX=0;fishDir=1;
+    canvasInterval=setInterval(()=>{
+      fishX+=fishDir*2;
+      if(fishX>500||fishX<0)fishDir*=-1;
+      drawFish(fishX);
+    },40);
+  }
+  function drawFish(fx){
+    const c=el('fish-canvas');if(!c)return;
+    const ctx=c.getContext('2d');
+    ctx.clearRect(0,0,580,220);
+    // sky
+    const sky=ctx.createLinearGradient(0,0,0,80);
+    sky.addColorStop(0,'#87CEEB');sky.addColorStop(1,'#B0E0E8');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,580,80);
+    // boat
+    ctx.fillStyle='#8B4513';ctx.beginPath();ctx.moveTo(240,80);ctx.lineTo(340,80);ctx.lineTo(320,108);ctx.lineTo(260,108);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#A0522D';ctx.fillRect(270,60,40,20);
+    // stickman in boat
+    ctx.strokeStyle='#2D2D4E';ctx.lineWidth=2;ctx.lineCap='round';
+    ctx.beginPath();ctx.arc(290,56,6,0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(290,62);ctx.lineTo(290,74);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(290,66);ctx.lineTo(284,71);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(290,66);ctx.lineTo(296,71);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(290,74);ctx.lineTo(286,82);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(290,74);ctx.lineTo(294,82);ctx.stroke();
+    // fishing line
+    ctx.strokeStyle='rgba(50,50,80,.5)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(296,72);ctx.lineTo(fx+8,180);ctx.stroke();
+    // water
+    const water=ctx.createLinearGradient(0,108,0,220);
+    water.addColorStop(0,'#1E90FF');water.addColorStop(1,'#00688B');
+    ctx.fillStyle=water;ctx.fillRect(0,108,580,112);
+    // waves
+    ctx.strokeStyle='rgba(255,255,255,0.4)';ctx.lineWidth=2;
+    for(let i=0;i<6;i++){
+      ctx.beginPath();ctx.moveTo(0,118+i*18);
+      for(let x=0;x<580;x+=20)ctx.quadraticCurveTo(x+10,114+i*18,x+20,118+i*18);
+      ctx.stroke();
+    }
+    // fish
+    ctx.font='28px serif';ctx.textAlign='center';
+    ctx.fillText(targetFish.emoji,fx,185);
+    ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='bold 13px Nunito';
+    ctx.fillText(targetFish.letter,fx,200);
+    // decoy fish
+    ctx.font='22px serif';
+    fishData.filter(f=>f.letter!==targetFish.letter).forEach((f,i)=>{
+      ctx.fillText(f.emoji,(fx+100+i*90)%500+40,170+Math.sin(Date.now()/400+i)*8);
+    });
+  }
+  render();
+}
+
+/* ── GAME 4: BALLOON ── */
+function gameBalloon(container){
+  let size=0,maxSize=100,questions=0,maxQ=8;
+  const q_list=[
+    {q:'What sound does 🐮 make?',a:'moo',choices:['moo','baa','oink','meow']},
+    {q:'Opposite of BIG?',a:'small',choices:['small','tall','fast','hard']},
+    {q:'How many letters in "CAT"?',a:'3',choices:['2','3','4','5']},
+    {q:'What color is the 🌿?',a:'green',choices:['blue','red','green','yellow']},
+    {q:'First letter of 🍎?',a:'A',choices:['A','O','B','C']},
+    {q:'How many sides does a triangle have?',a:'3',choices:['3','4','5','6']},
+    {q:'Rhymes with "cat"?',a:'hat',choices:['hat','car','sun','dog']},
+    {q:'What comes after "B"?',a:'C',choices:['C','D','E','F']},
+  ].sort(()=>Math.random()-.5);
+  let qIdx=0;
+  function render(){
+    if(size>=maxSize){gameWin(container,'Balloon Game',8,8,50);launchConfetti();return;}
+    if(questions>=maxQ&&size<maxSize){gameFail(container,'Balloon Game');return;}
+    const q=q_list[qIdx%q_list.length];
+    container.innerHTML=`
+      <div class="game-screen">
+        <div class="game-header">
+          <button class="game-back" onclick="closeGame()">← Back</button>
+          <div class="game-title-bar">🎈 Balloon Game</div>
+          <div class="game-score-bar">${Math.round(size)}%</div>
+        </div>
+        <div class="game-area">
+          <canvas id="balloon-canvas" width="580" height="200" style="width:100%;height:auto;border-radius:14px"></canvas>
+          <div class="game-question">${q.q}</div>
+          <div class="game-choices" id="balloon-choices"></div>
+          <div class="ex-feedback" id="balloon-fb"></div>
+        </div>
+      </div>`;
+    drawBalloon(size);
+    const cc=el('balloon-choices');
+    q.choices.forEach(ch=>{
+      const btn=document.createElement('button');
+      btn.className='choice-btn';btn.textContent=ch;
+      btn.onclick=()=>{
+        const correct=ch===q.a;
+        btn.classList.add(correct?'correct':'wrong');
+        document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+        if(correct){size+=14;questions++;el('balloon-fb').textContent='🎈 Balloon growing!';el('balloon-fb').style.color='#2ECC71';}
+        else{el('balloon-fb').textContent='❌ Wrong! Keep trying.';el('balloon-fb').style.color='#E74C3C';questions++;}
+        qIdx++;
+        setTimeout(render,1100);
+      };
+      cc.appendChild(btn);
+    });
+  }
+  render();
+}
+function drawBalloon(pct){
+  const c=el('balloon-canvas');if(!c)return;
+  const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,580,200);
+  const bg=ctx.createLinearGradient(0,0,580,200);
+  bg.addColorStop(0,'#E8F0FF');bg.addColorStop(1,'#F5E8FF');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,580,200);
+  // clouds
+  ctx.fillStyle='rgba(255,255,255,.7)';
+  [[60,30,40],[500,50,30],[200,20,25]].forEach(([x,y,r])=>{
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(x+r*.8,y,r*.7,0,Math.PI*2);ctx.fill();
+  });
+  const r=20+pct*.8,cx=290,cy=90;
+  // balloon string
+  ctx.strokeStyle='rgba(100,100,120,.5)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(cx,cy+r);ctx.quadraticCurveTo(cx+15,cy+r+30,cx,cy+r+60);ctx.stroke();
+  // balloon gradient
+  const ballGrad=ctx.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r);
+  const hue=Math.round(pct*2.4);
+  ballGrad.addColorStop(0,`hsl(${200+hue},90%,75%)`);
+  ballGrad.addColorStop(1,`hsl(${260+hue},70%,55%)`);
+  ctx.fillStyle=ballGrad;
+  ctx.beginPath();ctx.ellipse(cx,cy,r,r*1.2,0,0,Math.PI*2);ctx.fill();
+  // shine
+  ctx.fillStyle='rgba(255,255,255,.35)';
+  ctx.beginPath();ctx.ellipse(cx-r*.3,cy-r*.35,r*.3,r*.2,-0.5,0,Math.PI*2);ctx.fill();
+  // knot
+  ctx.fillStyle='rgba(100,80,180,.7)';
+  ctx.beginPath();ctx.arc(cx,cy+r*1.15,r*.12,0,Math.PI*2);ctx.fill();
+  // percent
+  ctx.fillStyle='white';ctx.font='bold 16px Nunito';ctx.textAlign='center';
+  if(r>25)ctx.fillText(Math.round(pct)+'%',cx,cy+6);
+}
+
+/* ── GAME 5: LETTER WHEEL ── */
+function gameWheel(container){
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  let spun=false,currentLetter='A',wins=0,needed=3;
+  let angle=0,spinning=false,animId=null;
+  const segments=8;
+  const segLetters=letters.sort(()=>Math.random()-.5).slice(0,segments);
+
+  function render(){
+    if(wins>=needed){gameWin(container,'Letter Wheel',wins,needed,65);return;}
+    container.innerHTML=`
+      <div class="game-screen">
+        <div class="game-header">
+          <button class="game-back" onclick="closeGame()">← Back</button>
+          <div class="game-title-bar">🎡 Letter Wheel</div>
+          <div class="game-score-bar">✓ ${wins}/${needed}</div>
+        </div>
+        <div class="game-area" style="text-align:center">
+          <canvas id="wheel-canvas" width="300" height="300" style="border-radius:50%;display:inline-block;cursor:pointer" onclick="spinWheel()"></canvas>
+          <div style="margin:10px 0;font-size:13px;font-weight:700;color:var(--text-mid)">Click the wheel to spin!</div>
+          <div id="wheel-result" style="font-family:'Fredoka One',sans-serif;font-size:22px;color:var(--accent-purple);min-height:32px"></div>
+          <div id="wheel-word-section" class="hidden">
+            <div style="margin:12px 0 6px;font-weight:800;color:var(--text-dark)">Type a word starting with <span id="wheel-letter-show" style="color:var(--accent-purple);font-size:24px"></span>:</div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+              <input class="ex-input" id="wheel-word-input" placeholder="Your word..." style="max-width:220px"/>
+              <button class="btn-primary" onclick="submitWheelWord()">Submit →</button>
+            </div>
+            <div class="ex-feedback" id="wheel-fb" style="margin-top:8px"></div>
+          </div>
+        </div>
+      </div>`;
+    drawWheel(angle,segLetters);
+  }
+  render();
+  // expose spin/submit globally
+  window.spinWheel=function(){
+    if(spinning)return;
+    spinning=true;spun=true;
+    const spinAmount=Math.PI*4+Math.random()*Math.PI*4;
+    const dur=2500;const start=performance.now();
+    const startAngle=angle;
+    function anim(t){
+      const prog=Math.min((t-start)/dur,1);
+      const ease=1-Math.pow(1-prog,3);
+      angle=startAngle+spinAmount*ease;
+      drawWheel(angle,segLetters);
+      if(prog<1){animId=requestAnimationFrame(anim);}
+      else{
+        spinning=false;
+        const normalAngle=((angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+        const segAngle=(Math.PI*2)/segments;
+        const idx=Math.floor(((Math.PI*2-normalAngle+segAngle/2)%(Math.PI*2))/segAngle)%segments;
+        currentLetter=segLetters[idx];
+        el('wheel-result').textContent='🎡 You got: '+currentLetter+'!';
+        el('wheel-letter-show').textContent=currentLetter;
+        el('wheel-word-section').classList.remove('hidden');
+        el('wheel-word-input')?.focus();
+      }
+    }
+    requestAnimationFrame(anim);
+  };
+  window.submitWheelWord=function(){
+    const word=(el('wheel-word-input')?.value||'').trim().toUpperCase();
+    const fb=el('wheel-fb');
+    if(!word){fb.textContent='Please type a word!';fb.style.color='var(--text-mid)';return;}
+    if(word[0]===currentLetter){
+      wins++;fb.textContent='🌟 "'+word+'" starts with '+currentLetter+'! Great!';fb.style.color='#2ECC71';
+      setTimeout(render,1400);
+    } else {
+      fb.textContent='❌ "'+word+'" doesn\'t start with '+currentLetter+'. Try again!';fb.style.color='#E74C3C';
+    }
+  };
+}
+function drawWheel(angle,segLetters){
+  const c=el('wheel-canvas');if(!c)return;
+  const ctx=c.getContext('2d');
+  const cx=150,cy=150,r=140;
+  ctx.clearRect(0,0,300,300);
+  const seg=(Math.PI*2)/segLetters.length;
+  const colors=['#AFCBFF','#D8C2FF','#BEEFE6','#C8E3FF','#FFD36E','#A7E8D6','#FFB3C6','#B3E5FC'];
+  segLetters.forEach((l,i)=>{
+    const a=angle+i*seg,a2=angle+(i+1)*seg;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,a,a2);ctx.closePath();
+    ctx.fillStyle=colors[i%colors.length];ctx.fill();
+    ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(a+seg/2);
+    ctx.fillStyle='#2D2D4E';ctx.font='bold 20px Fredoka One';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(l,r*.65,0);ctx.restore();
+  });
+  // center
+  const cg=ctx.createRadialGradient(cx,cy,4,cx,cy,20);
+  cg.addColorStop(0,'#fff');cg.addColorStop(1,'#D8C2FF');
+  ctx.beginPath();ctx.arc(cx,cy,22,0,Math.PI*2);ctx.fillStyle=cg;ctx.fill();
+  ctx.strokeStyle='rgba(200,190,240,.8)';ctx.lineWidth=2;ctx.stroke();
+  // pointer
+  ctx.fillStyle='#E74C3C';
+  ctx.beginPath();ctx.moveTo(cx,cy-r-5);ctx.lineTo(cx-12,cy-r+20);ctx.lineTo(cx+12,cy-r+20);ctx.closePath();ctx.fill();
+}
+
+/* ── GAME RESULT SCREENS ── */
+function gameWin(container,name,score,max,xpBase){
+  const xpEarned=Math.round(xpBase*(score/max));
+  addXP(xpEarned,'game');
+  launchConfetti();
+  container.innerHTML=`
+    <div class="game-screen">
+      <div class="game-header">
+        <button class="game-back" onclick="closeGame()">← Back</button>
+        <div class="game-title-bar">${name}</div>
+      </div>
+      <div class="game-area">
+        <div class="game-result">
+          <div style="font-size:72px">🎉</div>
+          <h2 style="color:var(--accent-purple)">You Won!</h2>
+          <div style="font-family:'Fredoka One',sans-serif;font-size:28px;margin:8px 0">${score} / ${max} correct</div>
+          <div style="font-size:18px;font-weight:800;color:var(--accent-yellow);background:rgba(255,211,110,.2);border-radius:50px;padding:8px 24px;display:inline-block;margin:12px 0">+${xpEarned} XP</div>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+            <button class="btn-primary" onclick="closeGame();renderGames()">🎮 More Games</button>
+            <button class="btn-secondary" onclick="closeGame()">🏠 Home</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+function gameFail(container,name){
+  container.innerHTML=`
+    <div class="game-screen">
+      <div class="game-header">
+        <button class="game-back" onclick="closeGame()">← Back</button>
+        <div class="game-title-bar">${name}</div>
+      </div>
+      <div class="game-area">
+        <div class="game-result">
+          <div style="font-size:72px">💪</div>
+          <h2 style="color:var(--accent-blue)">Keep Trying!</h2>
+          <div style="font-size:16px;font-weight:700;color:var(--text-mid);margin:8px 0">Practice makes perfect!</div>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+            <button class="btn-primary" onclick="closeGame();launchGame('${name.split(' ').join('').toLowerCase()}')">🔁 Try Again</button>
+            <button class="btn-secondary" onclick="closeGame()">🏠 Home</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── CONFETTI ──────────────────────────────────────────────
+function launchConfetti(){
+  const cont=document.createElement('div');cont.className='confetti-container';document.body.appendChild(cont);
+  const colors=['#AFCBFF','#D8C2FF','#FFD36E','#A7E8D6','#FF9999','#FFB3C6'];
+  for(let i=0;i<60;i++){
+    const p=document.createElement('div');
+    const color=colors[Math.floor(Math.random()*colors.length)];
+    p.style.cssText=`position:absolute;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;background:${color};border-radius:${Math.random()>.5?'50%':'2px'};left:${Math.random()*100}%;top:-20px;animation:confettiFall ${1.5+Math.random()*2}s ease-in forwards;animation-delay:${Math.random()*.5}s`;
+    cont.appendChild(p);
+  }
+  if(!document.querySelector('#confetti-style')){
+    const s=document.createElement('style');s.id='confetti-style';
+    s.textContent=`@keyframes confettiFall{to{transform:translateY(110vh) rotate(${720}deg);opacity:0}}`;
+    document.head.appendChild(s);
+  }
+  setTimeout(()=>cont.remove(),4000);
+}
+
+// ── NEUROBOT CHAT ─────────────────────────────────────────
+const BOT_RESPONSES=[
+  {triggers:['hello','hi','hey'],replies:["Hello there! I'm NeuroBot! 🌟 How are you doing today?","Hi! Ready to practice together? Let's have fun learning!"]},
+  {triggers:['practice','exercise','learn'],replies:["Let's practice! Head to the Exercises tab to start. Every little practice makes you stronger! 💪","Great idea! The more you practice, the better you get. I believe in you! 🌸"]},
+  {triggers:['sad','tired','difficult','hard'],replies:["It's okay to feel that way! Even small steps count. You're doing amazing just by being here! 💙","Remember, every expert was once a beginner. You've got this! 🌈"]},
+  {triggers:['game','play','fun'],replies:["Games are my favorite! 🎮 Head to Mini Games and let's play together!","Playing is learning! Each game helps you get better at speech. Let's go! 🎉"]},
+  {triggers:['xp','points','level'],replies:[`You have ${()=>state.xp} XP and you're Level ${()=>state.level}! Keep going — you're doing great!`,"Every exercise and game earns you XP. Keep practicing and watch yourself grow! ⭐"]},
+  {triggers:['good','great','awesome','excellent'],replies:["Thank you! You're pretty awesome too! 🌟","You're so kind! Let's celebrate with some practice! 🎉"]},
+];
+const DEFAULT_REPLIES=["That's interesting! Tell me more! 😊","I'm here to help you grow! Try an exercise or game! 🌸","You're doing wonderful! Keep exploring NeuroBloom! 🌟","Great question! Let's practice together! 💪","I love talking with you! Ready for some practice? 🤖"];
+
+function initBot(){
+  const msgsEl=el('bot-msgs');if(!msgsEl)return;
+  if(msgsEl.children.length===0){
+    addBotMsg("Hi! I'm NeuroBot! 🌟 I'm here to help you practice and grow. What would you like to do today?");
+  }
+}
+function addBotMsg(text){
+  const msgsEl=el('bot-msgs');if(!msgsEl)return;
+  const div=document.createElement('div');div.className='bot-bubble';div.textContent=text;
+  msgsEl.appendChild(div);msgsEl.scrollTop=msgsEl.scrollHeight;
+}
+function addUserMsg(text){
+  const msgsEl=el('bot-msgs');if(!msgsEl)return;
+  const div=document.createElement('div');div.className='user-bubble';div.textContent=text;
+  msgsEl.appendChild(div);msgsEl.scrollTop=msgsEl.scrollHeight;
+}
+function sendBotMsg(){
+  const input=el('bot-input');if(!input)return;
+  const msg=input.value.trim();if(!msg)return;
+  addUserMsg(msg);input.value='';
+  const lower=msg.toLowerCase();
+  let reply=null;
+  for(const r of BOT_RESPONSES){
+    if(r.triggers.some(t=>lower.includes(t))){
+      const replyOpt=r.replies[Math.floor(Math.random()*r.replies.length)];
+      reply=typeof replyOpt==='function'?replyOpt():replyOpt;
+      break;
+    }
+  }
+  if(!reply)reply=DEFAULT_REPLIES[Math.floor(Math.random()*DEFAULT_REPLIES.length)];
+  setTimeout(()=>addBotMsg(reply),600);
+}
+function botSuggest(type){
+  const tips={
+    practice:["Try 5 minutes of Letter exercises — it builds a great foundation! 📚","Syllable practice is super fun! Try the Syllable Train game after! 🚂","Consistent daily practice is the secret. Even 10 minutes helps! ⏰"],
+    encourage:["You are incredible! Every single word you practice is a step forward! 🌟","I am SO proud of how hard you work. Keep shining! ✨","Remember: you are brave, you are capable, and you are doing amazing! 💪"],
+    game:["Try the Balloon Game — it's so fun and helps with word knowledge! 🎈","The Letter Wheel is perfect for learning new words. Spin it! 🎡","Fishing Game is great for letter recognition. Catch them all! 🎣"],
+  };
+  const arr=tips[type]||tips.practice;
+  addBotMsg(arr[Math.floor(Math.random()*arr.length)]);
+}
+
+// ── ROOM ──────────────────────────────────────────────────
+const ROOM_UNLOCKS=[
+  {xp:0,items:['bed','bot']},
+  {xp:100,items:['plant']},
+  {xp:250,items:['lamp']},
+  {xp:500,items:['bookshelf']},
+  {xp:800,items:['toy']},
+  {xp:1200,items:['poster']},
+  {xp:2000,items:['window']},
+  {xp:3000,items:['balcony']},
+];
+function getUnlockedItems(){
+  let items=[];
+  ROOM_UNLOCKS.forEach(u=>{if(state.xp>=u.xp)items=items.concat(u.items);});
+  return items.concat(state.roomItems||[]);
+}
+function updateRoom(){
+  const items=getUnlockedItems();
+  const lvl=ROOM_UNLOCKS.filter(u=>state.xp>=u.xp).length;
+  if(el('room-level-lbl'))el('room-level-lbl').textContent=lvl;
+  if(el('room-items-lbl'))el('room-items-lbl').textContent=items.length;
+  const nextUnlock=ROOM_UNLOCKS.find(u=>state.xp<u.xp);
+  if(el('room-next-lbl'))el('room-next-lbl').textContent=nextUnlock?nextUnlock.xp+' XP':'Max level!';
+}
+function drawRoom(){
+  const canvas=el('room-canvas');if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const W=640,H=400;
+  ctx.clearRect(0,0,W,H);
+  const items=getUnlockedItems();
+  // room walls
+  const wallGrad=ctx.createLinearGradient(0,0,0,H);
+  wallGrad.addColorStop(0,'#F0F4FF');wallGrad.addColorStop(1,'#E8EDFF');
+  ctx.fillStyle=wallGrad;ctx.fillRect(0,0,W,H);
+  // floor
+  const floorGrad=ctx.createLinearGradient(0,300,0,H);
+  floorGrad.addColorStop(0,'#DEB887');floorGrad.addColorStop(1,'#C8A070');
+  ctx.fillStyle=floorGrad;ctx.fillRect(0,300,W,100);
+  // wall-floor line
+  ctx.strokeStyle='#C0B090';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,300);ctx.lineTo(W,300);ctx.stroke();
+  // baseboards
+  ctx.fillStyle='#E8E0D0';ctx.fillRect(0,295,W,10);
+
+  // window
+  if(items.includes('window')){
+    ctx.fillStyle='#87CEEB';ctx.fillRect(480,60,120,120);
+    ctx.strokeStyle='white';ctx.lineWidth=4;
+    ctx.strokeRect(480,60,120,120);
+    ctx.beginPath();ctx.moveTo(540,60);ctx.lineTo(540,180);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(480,120);ctx.lineTo(600,120);ctx.stroke();
+    // curtains
+    ctx.fillStyle='rgba(175,203,255,.6)';
+    ctx.beginPath();ctx.moveTo(476,55);ctx.lineTo(476,185);ctx.lineTo(498,180);ctx.lineTo(492,55);ctx.fill();
+    ctx.beginPath();ctx.moveTo(604,55);ctx.lineTo(604,185);ctx.lineTo(582,180);ctx.lineTo(588,55);ctx.fill();
+  }
+  // poster
+  if(items.includes('poster')){
+    ctx.fillStyle='#FFD36E';ctx.fillRect(60,60,90,110);
+    ctx.strokeStyle='#E8B800';ctx.lineWidth=2;ctx.strokeRect(60,60,90,110);
+    ctx.font='28px serif';ctx.textAlign='center';ctx.fillText('🌟',105,105);
+    ctx.fillStyle='#2D2D4E';ctx.font='bold 10px Nunito';ctx.fillText('YOU CAN',105,125);ctx.fillText('DO IT!',105,138);
+  }
+  // bookshelf
+  if(items.includes('bookshelf')){
+    ctx.fillStyle='#8B6914';ctx.fillRect(30,155,100,140);
+    ctx.fillStyle='#704E0A';ctx.fillRect(30,180,100,5);ctx.fillRect(30,215,100,5);ctx.fillRect(30,250,100,5);
+    ['#E74C3C','#3498DB','#2ECC71','#F39C12','#9B59B6','#1ABC9C'].forEach((col,i)=>{
+      ctx.fillStyle=col;ctx.fillRect(35+i%6*14,158+(Math.floor(i/6)*36),12,22);
+    });
+    ['#3498DB','#E74C3C','#F1C40F','#2ECC71'].forEach((col,i)=>{
+      ctx.fillStyle=col;ctx.fillRect(35+i*22,193,18,20);
+    });
+    ['#9B59B6','#E67E22','#1ABC9C'].forEach((col,i)=>{
+      ctx.fillStyle=col;ctx.fillRect(35+i*30,228,25,20);
+    });
+  }
+  // lamp
+  if(items.includes('lamp')){
+    ctx.fillStyle='#8B6914';ctx.fillRect(554,240,8,60);
+    ctx.fillStyle='#FFD36E';ctx.beginPath();ctx.moveTo(530,240);ctx.lineTo(558,240);ctx.lineTo(548,200);ctx.lineTo(540,200);ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(255,220,100,.3)';ctx.beginPath();ctx.arc(558,250,40,0,Math.PI*2);ctx.fill();
+  }
+  // bed
+  if(items.includes('bed')){
+    // frame
+    ctx.fillStyle='#DEB887';ctx.beginPath();ctx.roundRect(280,240,200,70,8);ctx.fill();
+    ctx.fillStyle='#C8A070';ctx.fillRect(280,236,200,14);
+    ctx.fillStyle='#F9F9F9';ctx.beginPath();ctx.roundRect(290,210,200,60,8);ctx.fill();
+    ctx.fillStyle='rgba(175,203,255,.5)';ctx.beginPath();ctx.roundRect(292,212,196,56,6);ctx.fill();
+    // pillow
+    ctx.fillStyle='white';ctx.beginPath();ctx.roundRect(296,215,70,45,10);ctx.fill();
+    ctx.strokeStyle='rgba(200,210,230,.8)';ctx.lineWidth=1.5;ctx.strokeRect(296,215,70,45);
+  }
+  // toy
+  if(items.includes('toy')){
+    ctx.font='32px serif';ctx.textAlign='center';ctx.fillText('🧸',500,285);
+  }
+  // plant
+  if(items.includes('plant')){
+    ctx.fillStyle='#795548';ctx.beginPath();ctx.roundRect(178,260,32,40,4);ctx.fill();
+    ctx.fillStyle='#4CAF50';
+    [[194,230,22],[180,215,16],[208,218,14],[193,205,12]].forEach(([x,y,r])=>{
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    });
+    ctx.fillStyle='#2E7D32';ctx.beginPath();ctx.arc(194,225,6,0,Math.PI*2);ctx.fill();
+  }
+  // balcony door (if unlocked)
+  if(items.includes('balcony')){
+    ctx.fillStyle='rgba(135,206,235,.4)';ctx.fillRect(W-100,120,90,180);
+    ctx.strokeStyle='#8B6914';ctx.lineWidth=5;
+    ctx.strokeRect(W-102,118,92,182);
+    ctx.beginPath();ctx.moveTo(W-56,118);ctx.lineTo(W-56,300);ctx.stroke();
+    ctx.strokeStyle='rgba(150,160,180,.5)';ctx.lineWidth=2;
+    ctx.strokeRect(W-95,200,38,30);ctx.strokeRect(W-55,200,38,30);
+  }
+  // NeuroBot in room
+  if(items.includes('bot')){
+    drawMiniBot(ctx,400,240);
+  }
+}
+function drawMiniBot(ctx,x,y){
+  // mini version of neurobot
+  ctx.save();ctx.translate(x,y);ctx.scale(.45,.45);
+  // body
+  const bg=ctx.createLinearGradient(-40,0,40,70);
+  bg.addColorStop(0,'#BEEFE6');bg.addColorStop(1,'#C8E3FF');
+  ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect(-40,0,80,70,20);ctx.fill();
+  // head
+  const hg=ctx.createLinearGradient(-48,-80,48,0);
+  hg.addColorStop(0,'#AFCBFF');hg.addColorStop(1,'#D8C2FF');
+  ctx.fillStyle=hg;ctx.beginPath();ctx.roundRect(-48,-80,96,76,28);ctx.fill();
+  // eyes
+  ctx.fillStyle='white';ctx.beginPath();ctx.ellipse(-20,-44,13,15,0,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(20,-44,13,15,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#7DA8FF';ctx.beginPath();ctx.arc(-18,-42,7,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(22,-42,7,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#2D2D4E';ctx.beginPath();ctx.arc(-16,-44,3,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(24,-44,3,0,Math.PI*2);ctx.fill();
+  // smile
+  ctx.strokeStyle='#2D2D4E';ctx.lineWidth=3;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(-14,-16);ctx.quadraticCurveTo(0,-4,14,-16);ctx.stroke();
+  // antenna
+  ctx.strokeStyle='#D8C2FF';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(0,-80);ctx.lineTo(0,-96);ctx.stroke();
+  ctx.fillStyle='#9F8CFF';ctx.beginPath();ctx.arc(0,-96,6,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+
+// ── SHOP ──────────────────────────────────────────────────
+const SHOP_ITEMS=[
+  {id:'couch',name:'Comfy Couch',icon:'🛋️',price:150,cat:'furniture'},
+  {id:'desk',name:'Study Desk',icon:'🪑',price:100,cat:'furniture'},
+  {id:'rug',name:'Colorful Rug',icon:'🎨',price:80,cat:'furniture'},
+  {id:'shelf',name:'Trophy Shelf',icon:'🏆',price:200,cat:'furniture'},
+  {id:'rainbow',name:'Rainbow Poster',icon:'🌈',price:60,cat:'decoration'},
+  {id:'stars',name:'Star Lights',icon:'✨',price:90,cat:'decoration'},
+  {id:'flowers',name:'Flower Vase',icon:'🌸',price:70,cat:'decoration'},
+  {id:'globe',name:'World Globe',icon:'🌍',price:120,cat:'decoration'},
+  {id:'hat',name:'Party Hat',icon:'🎩',price:50,cat:'outfit'},
+  {id:'cape',name:'Hero Cape',icon:'🦸',price:80,cat:'outfit'},
+  {id:'crown',name:'Golden Crown',icon:'👑',price:150,cat:'outfit'},
+  {id:'bow',name:'Cute Bow',icon:'🎀',price:40,cat:'accessory'},
+  {id:'glasses',name:'Cool Glasses',icon:'🕶️',price:60,cat:'accessory'},
+  {id:'backpack',name:'Adventure Bag',icon:'🎒',price:90,cat:'accessory'},
+];
+let shopFilter='all';
+function filterShop(cat){
+  shopFilter=cat;
+  document.querySelectorAll('.shop-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderShop();
+}
+function renderShop(){
+  const grid=el('shop-grid');if(!grid)return;
+  el('shop-xp-display').textContent=state.xp;
+  const items=shopFilter==='all'?SHOP_ITEMS:SHOP_ITEMS.filter(i=>i.cat===shopFilter);
+  grid.innerHTML='';
+  items.forEach(item=>{
+    const owned=state.shopOwned.includes(item.id);
+    const canAfford=state.xp>=item.price;
+    const div=document.createElement('div');
+    div.className='shop-item glass';
+    div.innerHTML=`
+      <div class="shop-icon">${item.icon}</div>
+      <div class="shop-name">${item.name}</div>
+      ${owned?'<div class="shop-owned">✓ Owned</div>':`<div class="shop-price"${canAfford?'':' style="background:#eee;color:#999"'}>${item.price} XP</div>`}`;
+    if(!owned&&canAfford)div.onclick=()=>buyItem(item);
+    grid.appendChild(div);
+  });
+}
+function buyItem(item){
+  if(state.xp<item.price){showToast('Not enough XP! 💸');return;}
+  state.xp-=item.price;
+  state.shopOwned.push(item.id);
+  state.roomItems.push(item.id);
+  saveState();updateAllUI();renderShop();
+  showToast(item.icon+' '+item.name+' purchased! Check your room!');
+}
+
+// ── ANALYTICS CHARTS ──────────────────────────────────────
+let chartsInited=false;
+function initCharts(){
+  if(chartsInited)return;chartsInited=true;
+  // XP chart
+  const xpCtx=el('chart-xp')?.getContext('2d');
+  if(xpCtx){
+    const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const data=state.weeklyXP.length===7?state.weeklyXP:[0,0,0,0,0,0,0];
+    drawBarChart(xpCtx,days,data,'#7DA8FF','#9F8CFF');
+  }
+  // Emotion chart
+  const emoCtx=el('chart-emotion')?.getContext('2d');
+  if(emoCtx){
+    const emoCount={happy:0,excited:0,neutral:0,sad:0,tired:0};
+    state.emotions.forEach(e=>{if(e.emotion)emoCount[e.emotion.name]=(emoCount[e.emotion.name]||0)+1;});
+    drawPieChart(emoCtx,Object.keys(emoCount),Object.values(emoCount));
+  }
+  // Exercise chart
+  const exCtx=el('chart-exercises')?.getContext('2d');
+  if(exCtx){
+    const cats=Object.keys(state.exerciseStats);
+    const vals=Object.values(state.exerciseStats);
+    drawBarChart(exCtx,cats,vals,'#A7E8D6','#BEEFE6',true);
+  }
+  // Weekly summary
+  const totalWeekXP=state.weeklyXP.reduce((a,b)=>a+b,0);
+  const summaryEl=el('weekly-summary-text');
+  if(summaryEl){
+    summaryEl.textContent=`This week, ${state.profileName} earned ${totalWeekXP} XP across all activities. `
+      +`With ${state.totalExercises} exercises completed and a ${state.streak}-day streak, `
+      +`progress has been ${totalWeekXP>100?'excellent':'steady'}! `
+      +`${state.level>=3?'Advanced levels are being unlocked!':'Keep going to unlock new exercises!'} `
+      +`Emotion tracking shows ${state.emotions.length} entries recorded.`;
+  }
+}
+function drawBarChart(ctx,labels,data,c1,c2,rotateLabels=false){
+  const W=ctx.canvas.clientWidth||ctx.canvas.width;
+  const H=ctx.canvas.clientHeight||160;
+  ctx.canvas.width=W;ctx.canvas.height=H;
+  ctx.clearRect(0,0,W,H);
+  const max=Math.max(...data,1);
+  const barW=Math.floor((W-40)/(labels.length+1));
+  const pad=8;
+  labels.forEach((l,i)=>{
+    const h=Math.round(((data[i]||0)/max)*(H-50));
+    const x=30+i*(barW+pad);const y=H-30-h;
+    const g=ctx.createLinearGradient(x,y,x,H-30);
+    g.addColorStop(0,c1);g.addColorStop(1,c2);
+    ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x,y,barW,h,4);ctx.fill();
+    ctx.fillStyle='#5A5A7A';ctx.font='10px Nunito';ctx.textAlign='center';
+    if(rotateLabels){ctx.save();ctx.translate(x+barW/2,H-14);ctx.rotate(-0.5);ctx.fillText(l,0,0);ctx.restore();}
+    else ctx.fillText(l,x+barW/2,H-14);
+    ctx.fillStyle='#2D2D4E';ctx.font='bold 11px Nunito';
+    if(data[i]>0)ctx.fillText(data[i],x+barW/2,y-4);
+  });
+}
+function drawPieChart(ctx,labels,data){
+  const W=ctx.canvas.clientWidth||ctx.canvas.width;
+  const H=160;
+  ctx.canvas.width=W;ctx.canvas.height=H;
+  ctx.clearRect(0,0,W,H);
+  const total=data.reduce((a,b)=>a+b,0);
+  if(total===0){
+    ctx.fillStyle='rgba(200,210,240,.3)';ctx.beginPath();ctx.arc(80,80,70,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#9090B0';ctx.font='12px Nunito';ctx.textAlign='center';ctx.fillText('No data yet',80,85);
+    return;
+  }
+  const colors=['#7DA8FF','#9F8CFF','#A7E8D6','#FFD36E','#FFB3C6'];
+  let start=-Math.PI/2;
+  data.forEach((d,i)=>{
+    const sweep=(d/total)*Math.PI*2;
+    ctx.fillStyle=colors[i%colors.length];
+    ctx.beginPath();ctx.moveTo(80,80);ctx.arc(80,80,70,start,start+sweep);ctx.closePath();ctx.fill();
+    start+=sweep;
+  });
+  // center hole
+  ctx.fillStyle='#F8FAFF';ctx.beginPath();ctx.arc(80,80,35,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#2D2D4E';ctx.font='bold 14px Nunito';ctx.textAlign='center';
+  ctx.fillText('😊',80,85);
+  // legend
+  let ly=20;
+  labels.forEach((l,i)=>{
+    ctx.fillStyle=colors[i%colors.length];ctx.fillRect(175,ly-8,12,12);
+    ctx.fillStyle='#5A5A7A';ctx.font='11px Nunito';ctx.textAlign='left';
+    ctx.fillText(l+' ('+data[i]+')',192,ly+2);
+    ly+=18;
+  });
+}
+
+// ── ACHIEVEMENTS ──────────────────────────────────────────
+const ACHIEVEMENTS=[
+  {id:'first_steps',name:'First Steps',desc:'Complete your first exercise',icon:'👶',check:()=>state.totalExercises>=1},
+  {id:'streak3',name:'3-Day Streak',desc:'Practice 3 days in a row',icon:'🔥',check:()=>state.streak>=3},
+  {id:'level5',name:'Level 5',desc:'Reach Level 5',icon:'⭐',check:()=>state.level>=5},
+  {id:'xp500',name:'XP Hero',desc:'Earn 500 XP',icon:'💎',check:()=>state.xp>=500},
+  {id:'games5',name:'Game Champion',desc:'Complete 5 games',icon:'🏆',check:()=>state.totalExercises>=5},
+  {id:'emotions7',name:'Feelings Tracker',desc:'Log 7 emotions',icon:'💭',check:()=>state.emotions.length>=7},
+  {id:'shop1',name:'First Purchase',desc:'Buy something from the shop',icon:'🛒',check:()=>state.shopOwned.length>=1},
+  {id:'perfect',name:'Perfectionist',desc:'Get 4/4 in any exercise',icon:'🌟',check:()=>Object.values(state.exercisesDone).some(v=>v>=2)},
+];
+function renderAchievements(){
+  const grid=el('achievements-grid');if(!grid)return;
+  grid.innerHTML='';
+  ACHIEVEMENTS.forEach(a=>{
+    const earned=a.check();
+    const div=document.createElement('div');
+    div.className='achievement glass'+(earned?'':' locked');
+    div.innerHTML=`<div class="ach-icon">${earned?a.icon:'🔒'}</div><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+// ── PROFILE ───────────────────────────────────────────────
+function saveProfile(){
+  state.profileName=el('profile-name')?.value||'Little Star';
+  saveState();updateAllUI();
+}
+function setAvatar(emoji){
+  state.avatar=emoji;
+  saveState();updateAllUI();
+  showToast('Avatar changed to '+emoji);
+}
+
+// ── PREMIUM PLANS ─────────────────────────────────────────
+function renderPlans(){
+  const pc=el('plan-cards');if(!pc)return;
+  const plans=[
+    {id:'starter',name:'Starter',price:'250',period:'month',badge:null,features:['All Exercises','All Games','Advanced Analytics','Unlimited Emotion Tracking','NeuroBot Chat','Room Customization']},
+    {id:'therapist',name:'Therapist Supported',price:'900',period:'month',badge:'Most Popular',features:['Everything in Starter','Therapist Dashboard','Detailed Progress Reports','Advanced Analytics','Professional Monitoring','Parent/Therapist Mode']},
+  ];
+  pc.innerHTML='';
+  plans.forEach(p=>{
+    const owned=state.premiumPlan===p.id;
+    const div=document.createElement('div');
+    div.className='plan-card glass'+(p.badge?' featured':'');
+    div.innerHTML=`
+      ${p.badge?`<div class="plan-badge">${p.badge}</div>`:''}
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-price">${p.price} <span>TL/${p.period}</span></div>
+      <ul class="plan-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+      ${owned?`<button class="plan-subscribed">✓ Subscribed</button>`:`<button class="plan-subscribe" onclick="subscribePlan('${p.id}','${p.name}','${p.price}')">Get ${p.name} →</button>`}`;
+    pc.appendChild(div);
+  });
+}
+function subscribePlan(id,name,price){
+  // show checkout modal
+  const overlay=document.createElement('div');overlay.className='modal-overlay';overlay.id='ex-modal';
+  overlay.innerHTML=`
+    <div class="modal-box" style="text-align:center">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div style="font-size:48px;margin:8px 0">💎</div>
+      <div class="modal-title" style="text-align:center">Subscribe to ${name}</div>
+      <div style="font-size:28px;font-weight:900;color:var(--accent-purple);margin:8px 0">${price} TL/month</div>
+      <div style="font-size:14px;color:var(--text-mid);font-weight:600;margin:8px 0">This is a simulation — no real payment required!</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin:16px 0">
+        <input class="ex-input" placeholder="Cardholder Name" value="Test User" readonly/>
+        <input class="ex-input" placeholder="Card Number" value="**** **** **** 4242" readonly/>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input class="ex-input" placeholder="MM/YY" value="12/27" readonly/>
+          <input class="ex-input" placeholder="CVV" value="***" readonly/>
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="completePurchase('${id}','${name}')">Complete Subscription →</button>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+function completePurchase(id,name){
+  state.premiumPlan=id;saveState();
+  closeModal();launchConfetti();
+  showToast('🎉 Welcome to NeuroBloom '+name+'!','#9F8CFF');
+  renderPlans();
+}
+
+// ── PARENT DASHBOARD ──────────────────────────────────────
+function initParentDash(){
+  el('par-child-name').textContent=state.profileName;
+  el('par-level').textContent=state.level;
+  el('par-xp').textContent=state.xp;
+  el('par-streak').textContent=state.streak;
+  // speech progress bars
+  const spEl=el('par-speech-progress');if(spEl){
+    spEl.innerHTML='';
+    EXERCISES.slice(0,7).forEach(ex=>{
+      const done=state.exercisesDone[ex.id]||0;
+      const pct=Math.min(100,Math.round((done/4)*100));
+      spEl.innerHTML+=`
+        <div style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text-mid);margin-bottom:3px">
+            <span>${ex.icon} ${ex.title}</span><span>${pct}%</span>
+          </div>
+          <div style="height:8px;background:rgba(200,210,240,.4);border-radius:50px;overflow:hidden">
+            <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--accent-blue),var(--accent-purple));border-radius:50px;transition:width .6s"></div>
+          </div>
+        </div>`;
+    });
+  }
+  // usage
+  const usage=el('par-usage');if(usage){
+    usage.innerHTML=`📅 Streak: <b>${state.streak} days</b><br>⭐ Total XP: <b>${state.xp}</b><br>📚 Exercises Done: <b>${state.totalExercises}</b><br>💭 Emotions Logged: <b>${state.emotions.length}</b><br>🛒 Shop Items: <b>${state.shopOwned.length}</b>`;
+  }
+  // premium
+  const prem=el('par-premium-status');if(prem){
+    prem.textContent=state.premiumPlan?'✅ '+state.premiumPlan.charAt(0).toUpperCase()+state.premiumPlan.slice(1)+' Plan Active':'❌ No Premium Plan';
+  }
+  // obs notes
+  if(el('obs-notes'))el('obs-notes').value=state.obsNotes||'';
+  // charts
+  setTimeout(()=>{
+    const wCtx=el('par-chart-week')?.getContext('2d');
+    if(wCtx){const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];drawBarChart(wCtx,days,state.weeklyXP.length===7?state.weeklyXP:[0,0,0,0,0,0,0],'#A7E8D6','#BEEFE6');}
+    const eCtx=el('par-chart-emotion')?.getContext('2d');
+    if(eCtx){
+      const ec={happy:0,excited:0,neutral:0,sad:0,tired:0};
+      state.emotions.forEach(e=>{if(e.emotion)ec[e.emotion.name]=(ec[e.emotion.name]||0)+1;});
+      drawPieChart(eCtx,Object.keys(ec),Object.values(ec));
+    }
+  },100);
+}
+function saveObsNotes(){
+  state.obsNotes=el('obs-notes')?.value||'';
+  saveState();showToast('📝 Notes saved!');
+}
+
+// ── SETTINGS ──────────────────────────────────────────────
+function resetData(){
+  if(confirm('Reset all progress? This cannot be undone.')){
+    localStorage.removeItem('nb_state');
+    location.reload();
+  }
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+function showToast(msg,bg=null){
+  const t=document.createElement('div');
+  t.className='toast';
+  if(bg)t.style.background=bg;
+  t.innerHTML='<span>'+msg+'</span>';
+  el('toast-container').appendChild(t);
+  setTimeout(()=>{t.classList.add('hide');setTimeout(()=>t.remove(),350);},2800);
+}
+
+// ── INIT ──────────────────────────────────────────────────
+loadState();
+checkStreak();
+// ensure weeklyXP has 7 entries
+while(state.weeklyXP.length<7)state.weeklyXP.unshift(0);
+if(state.weeklyXP.length>7)state.weeklyXP=state.weeklyXP.slice(-7);
+saveState();
+updateAllUI();
+
+// Fix greeting function (inline ternary string issue)
+document.addEventListener('DOMContentLoaded',()=>{
+  const h=new Date().getHours();
+  const gText=h<12?'Good morning':'Good afternoon';
+  const greetEl=el('home-greeting');
+  if(greetEl)greetEl.textContent=gText+'! '+state.profileName+' 🌸';
+});
+</script>
+</body>
+</html>
